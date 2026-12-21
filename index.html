@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>大富豪王 2026</title>
+
+  <!-- Webアプリ設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="大富豪王 2026">
+  <meta name="application-name" content="大富豪王 2026">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#05080e">
+
+  <!-- フォント事前読み込み -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Noto+Serif+JP:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <!-- CSSモジュール分割読み込み（依存順序保証） -->
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="story.css">
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- 統合オープニング画面（単一ページ化・全画面モード完全維持構造） -->
+  <!-- ========================================================= -->
+  <div id="screen-opening" class="opening-screen-overlay is-hidden">
+    <header class="opening-top-bar">
+      <div class="opening-brand-title">
+        <span>⚜</span>
+        <span>ROYAL CARD GAME</span>
+      </div>
+      <button type="button" class="btn-skip" id="btn-skip-gate">SKIP ▶▶</button>
+    </header>
+
+    <main class="opening-stage-container" id="opening-stage-box">
+      <div class="opening-velvet-layer"></div>
+      <div class="opening-gimmick-marquee">REVOLUTION ◆ EIGHT STOP ◆ SPADE 3 COUNTER</div>
+
+      <!-- ACT 0: プロローグ -->
+      <section class="opening-scene-view active" id="opening-act-0">
+        <div class="opening-crest-icon">⚜</div>
+        <div class="grand-logo-block">
+          <div class="logo-sub">The Imperial Palace of Strategy</div>
+          <h1 class="logo-main">ROYAL CARD GAME</h1>
+          <div class="logo-kanji">大富豪王 2026</div>
+        </div>
+
+        <div class="fan-area">
+          <div class="mini-card black card-pos-1">
+            <div><div class="suit-mark">♠</div><div class="rank-mark">A</div></div>
+            <div class="watermark">♠</div>
+          </div>
+          <div class="mini-card red card-pos-2">
+            <div><div class="suit-mark">♦</div><div class="rank-mark">3</div></div>
+            <div class="watermark">♦</div>
+          </div>
+          <div class="mini-card joker-gold card-pos-3">
+            <div><div class="suit-mark">✦</div><div class="rank-mark">JOKER</div></div>
+            <div style="font-size:22px;text-align:center;">☀</div>
+          </div>
+          <div class="mini-card red card-pos-4">
+            <div><div class="suit-mark">♥</div><div class="rank-mark">2</div></div>
+            <div class="watermark">♥</div>
+          </div>
+          <div class="mini-card black card-pos-5">
+            <div><div class="suit-mark">♣</div><div class="rank-mark">K</div></div>
+            <div class="watermark">♣</div>
+          </div>
+        </div>
+
+        <div class="opening-start-prompt" id="opening-start-prompt">
+          <span class="prompt-icon">▶</span>
+          <span class="prompt-text">タップして開宴（音楽と物語を開始）</span>
+        </div>
+
+        <div class="caption-card">
+          <p class="caption-main">
+            富と栄光、知謀と階位が交錯する王宮の扉が今、開かれる。<br>
+            ここでは、<strong>カードの一手一手が己の運命と階位を決する</strong>──
+          </p>
+        </div>
+      </section>
+
+      <!-- ACT 1: 練習モード -->
+      <section class="opening-scene-view" id="opening-act-1">
+        <div class="tag-ribbon">ACT I : THE TRAINING OF NOBLES</div>
+        <h2 class="scene-title">⚔️ 練習モード（手動対戦 ＆ 思考学習）</h2>
+        
+        <div class="feature-pill">
+          <span>🤖</span>
+          <span>AI代行: ON 搭載 ｜ 選択貴族の知謀・打ち筋を完全トレース</span>
+        </div>
+
+        <div class="carousel-view">
+          <div class="carousel-rail" id="rail-act-1">
+            <div class="plaque-box pos-left" data-slot="0">
+              <img src="fugo-絵柄/duke.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" class="plaque-pic" alt="公爵">
+              <div class="plaque-name">👑 公爵</div>
+            </div>
+            <div class="plaque-box pos-center" data-slot="1">
+              <img src="fugo-絵柄/king.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" class="plaque-pic" alt="国王">
+              <div class="plaque-name">🏰 国王</div>
+            </div>
+            <div class="plaque-box pos-right" data-slot="2">
+              <img src="fugo-絵柄/knight.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" class="plaque-pic" alt="騎士">
+              <div class="plaque-name">⚔️ 騎士</div>
+            </div>
+            <div class="plaque-box pos-back" data-slot="3">
+              <img src="fugo-絵柄/marquis.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" class="plaque-pic" alt="侯爵">
+              <div class="plaque-name">🍷 侯爵</div>
+            </div>
+            <div class="plaque-box pos-back" data-slot="4">
+              <img src="fugo-絵柄/merchant.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" class="plaque-pic" alt="商人">
+              <div class="plaque-name">⚖️ 商人</div>
+            </div>
+            <div class="plaque-box pos-back" data-slot="5">
+              <img src="fugo-絵柄/revolutionary.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" class="plaque-pic" alt="革命家">
+              <div class="plaque-name">🔥 革命家</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="voice-plate">
+          <div class="voice-badge" id="role-act-1">王者の威厳・冷徹なる盤面支配</div>
+          <div class="voice-text" id="quote-act-1">我が宮廷の掟、容易く破れると思うなよ。</div>
+        </div>
+
+        <div class="caption-card">
+          <p class="caption-main">
+            自らの手で札を繰り、宮廷の猛者たちと鎬を削る正統の王道。<br>
+            迷いし時は<strong>「🤖 代行: ON」</strong>を灯せ──<br>
+            選択した宮廷貴族本来の知謀をその身に宿し、定石を極めよ。
+          </p>
+          <p class="caption-sub">◆ 試合数自由設定（1〜50戦） ｜ 階級カード交換 ｜ オートセーブ復元完備</p>
+        </div>
+      </section>
+
+      <!-- ACT 2: 観戦モード -->
+      <section class="opening-scene-view" id="opening-act-2">
+        <div class="tag-ribbon">ACT II : THE COLOSSEUM OF MIND</div>
+        <h2 class="scene-title">🤖 観戦モード（AI自動 ＆ 高速観測）</h2>
+        
+        <div class="feature-pill">
+          <span>📊</span>
+          <span>神速倍速観戦（1x〜3x） ｜ リアルタイム勝率予想 ＆ 終盤詰み探索</span>
+        </div>
+
+        <div class="carousel-view">
+          <div class="carousel-rail" id="rail-act-2">
+            <div class="plaque-box pos-left" data-slot="0">
+              <img src="fugo-絵柄/young_king.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" class="plaque-pic" alt="新王">
+              <div class="plaque-name">🤴 新王</div>
+            </div>
+            <div class="plaque-box pos-center" data-slot="1">
+              <img src="fugo-絵柄/queen.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" class="plaque-pic" alt="女王">
+              <div class="plaque-name">👸 女王</div>
+            </div>
+            <div class="plaque-box pos-right" data-slot="2">
+              <img src="fugo-絵柄/scholar.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" class="plaque-pic" alt="学者">
+              <div class="plaque-name">📖 学者</div>
+            </div>
+            <div class="plaque-box pos-back" data-slot="3">
+              <img src="fugo-絵柄/awakened_king.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" class="plaque-pic" alt="覚醒新王">
+              <div class="plaque-name">👑 覚醒新王</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="voice-plate">
+          <div class="voice-badge" id="role-act-2">宮廷政治の真髄・冷徹な手札管理</div>
+          <div class="voice-text" id="quote-act-2">あなたの手札、すべてお見通しよ。無駄なあがきはおやめなさい。</div>
+        </div>
+
+        <div class="caption-card">
+          <p class="caption-main">
+            鍛え抜かれたAIたちが織りなす極限の知能コロシアム。<br>
+            <strong>倍速切り替え（1x〜3x）</strong>や<strong>一時停止</strong>を自在に操り、<br>
+            四人の君主・英傑が繰り広げる盤上の覇権争いを高みより観測せよ。
+          </p>
+          <p class="caption-sub">◆ リアルタイム勝率メーター ｜ 思考可視化ランプ ｜ 終盤確定詰み探索</p>
+        </div>
+      </section>
+
+      <!-- ACT 3: シナリオモード（新マイキャラ2名追加・全11名名刺完全反映） -->
+      <section class="opening-scene-view" id="opening-act-3">
+        <div class="tag-ribbon">ACT III : THE THRONE OF LEGENDS</div>
+        <h2 class="scene-title">📜 シナリオモード（物語出陣 ＆ 英雄決戦）</h2>
+        
+        <div class="feature-pill">
+          <span>👑</span>
+          <span>完全自力勝負 ｜ マップ制覇ツリー ＆ 歴史の覇王たちを永続解放！</span>
+        </div>
+
+        <div class="carousel-view">
+          <div class="carousel-rail" id="rail-act-3">
+            <div class="plaque-box pos-left" data-slot="0">
+              <img src="fugo-絵柄/lady.png" onerror="this.onerror=null;" alt="麗人">
+              <div class="plaque-name">💃 麗人</div>
+            </div>
+            <div class="plaque-box pos-center" data-slot="1">
+              <img src="fugo-絵柄/boy.png" onerror="this.onerror=null;" alt="少年">
+              <div class="plaque-name">👦 少年</div>
+            </div>
+            <div class="plaque-box pos-right" data-slot="2">
+              <img src="fugo-絵柄/girl.png" onerror="this.onerror=null;" alt="少女">
+              <div class="plaque-name">👧 少女</div>
+            </div>
+            <div class="plaque-box pos-back" data-slot="3">
+              <img src="fugo-絵柄/guy.png" onerror="this.onerror=null;" alt="歴戦の男">
+              <div class="plaque-name">🧔 歴戦男</div>
+            </div>
+            <div class="plaque-box pos-back" data-slot="4">
+              <img src="fugo-絵柄/charlotte.png" onerror="this.onerror=null;" alt="幼姫">
+              <div class="plaque-name">🎀 幼姫</div>
+            </div>
+            <div class="plaque-box pos-back" data-slot="5">
+              <img src="fugo-絵柄/franz.png" onerror="this.onerror=null;" alt="科学者">
+              <div class="plaque-name">🧪 科学者</div>
+            </div>
+            <div class="plaque-box pos-back" data-slot="6">
+              <img src="fugo-絵柄/nobunaga.png" onerror="this.onerror=null;" alt="織田信長">
+              <div class="plaque-name">⚔️ 信長</div>
+            </div>
+            <div class="plaque-box pos-back" data-slot="7">
+              <img src="fugo-絵柄/gilgamesh.png" onerror="this.onerror=null;" alt="ギルガメッシュ">
+              <div class="plaque-name">👑 ギルガメ</div>
+            </div>
+            <div class="plaque-box pos-back" data-slot="8">
+              <img src="fugo-絵柄/shi_huangdi.png" onerror="this.onerror=null;" alt="始皇帝">
+              <div class="plaque-name">🏛️ 始皇帝</div>
+            </div>
+            <div class="plaque-box pos-back" data-slot="9">
+              <img src="fugo-絵柄/shotoku.png" onerror="this.onerror=null;" alt="聖徳太子">
+              <div class="plaque-name">🔮 聖徳太子</div>
+            </div>
+            <div class="plaque-box pos-back" data-slot="10">
+              <img src="fugo-絵柄/alexander.png" onerror="this.onerror=null;" alt="アレクサンダー">
+              <div class="plaque-name">🛡️ アレク王</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="voice-plate">
+          <div class="voice-badge" id="role-act-3">あなたの分身・若き知性</div>
+          <div class="voice-text" id="quote-act-3">盤面を支配する理は、僕の手の中にある。</div>
+        </div>
+
+        <div class="caption-card">
+          <p class="caption-main">
+            己の分身を選び、予選トーナメント、王宮の頂点、<br>
+            そして時空を超えて顕現せし<strong>歴史の英雄・神話の覇王</strong>へ挑む壮大な旅路。<br>
+            AI代行を排した<strong>完全自力勝負</strong>で、真の『大富豪王』へ君臨せよ──
+          </p>
+          <p class="caption-sub">◆ シネマティック会話劇（ADV） ｜ マップ制覇ツリー ｜ キャラクター永続解放</p>
+        </div>
+      </section>
+
+      <!-- ACT 4: エピローグ -->
+      <section class="opening-scene-view" id="opening-act-4">
+        <div style="font-size:clamp(48px,9vh,72px);color:#ffd700;line-height:1;margin-bottom:8px;">⚜</div>
+        <div class="tag-ribbon">EPILOGUE : THE GATEWAY OPENS</div>
+        <h2 class="scene-title">運命のカードは配られた</h2>
+        <div class="caption-card">
+          <p class="caption-main">
+            汝のカードは、秩序を護る盾となるか──<br>
+            それとも、世界を覆す<strong>革命の刃</strong>となるか。<br>
+            門は開かれた。貴殿の知謀を、今こそ示されよ。
+          </p>
+        </div>
+        <button type="button" class="btn-palace" id="btn-enter-palace">👑 宮廷へ入城する (ENTER)</button>
+      </section>
+    </main>
+
+    <footer class="opening-bottom-bar">
+      <div style="width:100%;max-width:920px;display:flex;align-items:center;justify-content:space-between;">
+        <div class="opening-dot-box">
+          <span class="opening-dot-item active" data-step="0"></span>
+          <span class="opening-dot-item" data-step="1"></span>
+          <span class="opening-dot-item" data-step="2"></span>
+          <span class="opening-dot-item" data-step="3"></span>
+          <span class="opening-dot-item" data-step="4"></span>
+        </div>
+        <div class="opening-guide-prompt" id="opening-guide-text">TAP / クリックで進む ▼</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ゲーム表示フレーム -->
+  <div id="app-viewport">
+
+    <!-- ゲームイベント演出バナー -->
+    <div id="event-banner" class="event-banner">
+      <div class="event-banner-inner">
+        <span id="event-banner-text"></span>
+      </div>
+    </div>
+
+    <!-- キャラクター・対戦設定画面 -->
+    <div class="char-select-overlay active" id="char-select-overlay">
+      <div class="char-select-panel">
+        
+        <div class="char-select-header-plate">
+          <div class="title-logo-wrap char-select-main-title">
+            <img src="title_logo.png" onerror="this.onerror=null;" alt="ROYAL CARD GAME" class="title-logo-img">
+          </div>
+          <div class="header-plate-divider"></div>
+          <div class="char-select-helper-btns">
+            <button class="btn-rule-help" id="char-select-sound-btn">🔊 BGM ON</button>
+            <button class="btn-rule-help" id="char-select-char-btn">👥 キャラ紹介</button>
+            <button class="btn-rule-help" id="char-select-rule-btn">📖 ルール解説</button>
+            <button class="btn-rule-help btn-fullscreen-toggle" id="char-select-fullscreen-btn">⛶ 全画面</button>
+          </div>
+        </div>
+
+        <div class="load-game-container">
+          <button class="btn-load-game" id="btn-load-game" disabled>
+            <span class="btn-icon">📂</span>
+            <span class="btn-text" id="btn-load-game-text">前回の続きから再開 (セーブデータなし)</span>
+          </button>
+        </div>
+
+        <div class="setup-guidance-bar" id="setup-guidance-bar">
+          <span class="guidance-text" id="setup-guidance-text">対戦条件を設定して、あなたの分身となるキャラクターを選択してください</span>
+        </div>
+
+        <div class="start-setup-scrollable">
+          
+          <div class="setup-card-box setup-mode-box">
+            <div class="setup-box-title">① プレイモード選択</div>
+            <div class="setup-toggle-group setup-mode-toggle-group">
+              <button type="button" class="btn-setup-toggle active" id="btn-mode-practice" data-mode="practice">
+                <span class="toggle-icon">⚔️</span>
+                <span class="toggle-text">練習<br><small>(手動対戦)</small></span>
+              </button>
+              <button type="button" class="btn-setup-toggle" id="btn-mode-auto" data-mode="auto">
+                <span class="toggle-icon">🤖</span>
+                <span class="toggle-text">観戦<br><small>(AI自動)</small></span>
+              </button>
+              <button type="button" class="btn-setup-toggle btn-mode-scenario-toggle" id="btn-mode-scenario" data-mode="scenario">
+                <span class="toggle-icon">📜</span>
+                <span class="toggle-text">シナリオ<br><small>(物語出陣)</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="setup-practice-options-wrap" id="setup-practice-options-wrap">
+            
+            <div class="setup-card-box">
+              <div class="setup-box-title">② カード交換</div>
+              <div class="setup-toggle-group">
+                <button type="button" class="btn-setup-toggle active" id="btn-exchange-yes" data-exchange="yes">
+                  <span class="toggle-text">あり<br><small>(座席継続)</small></span>
+                </button>
+                <button type="button" class="btn-setup-toggle" id="btn-exchange-no" data-exchange="no">
+                  <span class="toggle-text">なし<br><small>(毎回席替え)</small></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="setup-card-box">
+              <div class="setup-box-title">
+                <span>③ 試合数</span>
+                <span class="setup-sub-note" id="setup-games-label">全 10 試合の連続対戦</span>
+              </div>
+              <div class="practice-games-cards-grid" id="setup-games-cards-grid"></div>
+            </div>
+
+            <div class="setup-card-box setup-card-box-player">
+              <div class="setup-box-title">
+                <span>④ 操作キャラクター（あなたの分身）</span>
+                <span class="setup-selected-badge" id="setup-player-badge">未選択</span>
+              </div>
+              <div class="char-picker-compact-grid" id="setup-player-char-grid"></div>
+            </div>
+
+            <div class="setup-card-box setup-card-box-opponents">
+              <div class="setup-box-title">
+                <span>⑤ 対戦相手CPU（3名選択）</span>
+                <div class="setup-opponents-actions">
+                  <button type="button" class="btn-setup-random" id="btn-opponents-random">🎲 おまかせ選出</button>
+                  <span class="setup-selected-badge" id="setup-opponents-badge">0 / 3人</span>
+                </div>
+              </div>
+              <div class="char-picker-compact-grid" id="setup-opponents-char-grid"></div>
+            </div>
+
+            <div class="setup-card-box">
+              <div class="setup-box-title">⑥ 禁止あがり警告アシスト</div>
+              <div class="setup-toggle-group">
+                <button type="button" class="btn-setup-toggle active" id="btn-forbidden-assist-on" data-assist="on">
+                  <span class="toggle-text">ON<br><small>(自爆防止警告)</small></span>
+                </button>
+                <button type="button" class="btn-setup-toggle" id="btn-forbidden-assist-off" data-assist="off">
+                  <span class="toggle-text">OFF<br><small>(競技無効化)</small></span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="setup-start-container">
+          <button class="btn btn-gold btn-start-match-main" id="btn-start-configured-match" disabled>
+            <span class="btn-start-icon" id="btn-start-icon">⚔️</span>
+            <span class="btn-start-text" id="btn-start-text">対戦開始（キャラを選択してください）</span>
+          </button>
+        </div>
+
+        <div class="char-select-footer-bar">
+          <button type="button" class="btn-prologue-mini" id="btn-open-prologue" title="オープニング（世界観とモード解説）を再生">🎬 プロローグ</button>
+          <span class="footer-brand">👑 ROYAL CARD GAME</span>
+          <span class="char-select-version-badge" id="char-select-version-badge" title="クリックで更新履歴を表示"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- シナリオ画面①：勝負師キャラクター選択画面 -->
+    <div class="scenario-screen is-hidden" id="screen-avatar-select">
+      <div class="scenario-panel-container">
+        
+        <div class="battle-header-plate scenario-top-header">
+          <div class="title-logo-wrap battle-logo-wrap">
+            <img src="title_logo.png" onerror="this.onerror=null;" alt="ROYAL CARD GAME" class="title-logo-img battle-logo-img">
+          </div>
+          <div class="header-plate-divider battle-plate-divider"></div>
+          <div class="rules-header">
+            <div class="rules-header-btns">
+              <button class="btn-rule-help" id="btn-sound-toggle">🔊 BGM ON</button>
+              <button class="btn-rule-help" id="btn-char-help">👥 キャラ紹介</button>
+              <button class="btn-rule-help" id="btn-rule-help">📖 ルール解説</button>
+              <button class="btn-rule-help btn-fullscreen-toggle" id="btn-fullscreen-toggle">⛶ 全画面</button>
+              <button class="btn-rule-help" id="btn-avatar-back-title" title="スタート設定画面へ戻る">🚪 タイトル</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="setup-guidance-bar scenario-guide-bar">
+          <span class="guidance-icon">👑</span>
+          <span class="guidance-text">対戦ルールを設定し、あなたの分身となる勝負師を選択してください</span>
+        </div>
+
+        <!-- ① 上部に配置された対戦条件（試合数・カード交換）※デフォルト5試合 -->
+        <div class="scenario-settings-row-group">
+          <div class="scenario-games-select-container">
+            <div class="scenario-games-select-title">
+              <span>⚔️ 規定対戦数</span>
+              <span class="scenario-games-hint" id="scenario-games-hint">（現在: 5試合勝負）</span>
+            </div>
+            <div class="scenario-games-btn-grid" id="scenario-games-btn-grid">
+              <button type="button" class="btn btn-scenario-game-count" data-games="1">
+                <span class="game-num">1</span><span class="game-unit">試合</span>
+              </button>
+              <button type="button" class="btn btn-scenario-game-count" data-games="2">
+                <span class="game-num">2</span><span class="game-unit">試合</span>
+              </button>
+              <button type="button" class="btn btn-scenario-game-count active" data-games="5">
+                <span class="game-num">5</span><span class="game-unit">試合</span>
+              </button>
+              <button type="button" class="btn btn-scenario-game-count" data-games="10">
+                <span class="game-num">10</span><span class="game-unit">試合</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="scenario-exchange-select-container">
+            <div class="scenario-exchange-select-title">
+              <span>👑 カード交換</span>
+              <span class="scenario-exchange-hint" id="scenario-exchange-hint">（現在: 交換あり・座席継続）</span>
+            </div>
+            <div class="scenario-exchange-btn-grid" id="scenario-exchange-btn-grid">
+              <button type="button" class="btn btn-scenario-exchange active" id="btn-scenario-exchange-yes" data-exchange="yes">
+                <span class="exchange-icon">👑</span>
+                <span class="exchange-text">あり <small>(座席継続)</small></span>
+              </button>
+              <button type="button" class="btn btn-scenario-exchange" id="btn-scenario-exchange-no" data-exchange="no">
+                <span class="exchange-icon">⚡</span>
+                <span class="exchange-text">なし <small>(毎回席替)</small></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ② その下に配置された勝負師選択グリッド（全6名） -->
+        <div class="avatar-select-grid-large" id="avatar-select-grid">
+          <!-- 1. 少年 (Leo) -->
+          <div class="avatar-card-large" data-avatar-id="boy">
+            <div class="avatar-large-img-wrap">
+              <img src="fugo-絵柄/boy.png" onerror="this.onerror=null;" alt="若き天才勝負師">
+              <span class="avatar-type-tag">若き天才系</span>
+            </div>
+            <div class="avatar-large-info">
+              <div class="avatar-header-row">
+                <div class="avatar-name-large">少年 (Leo)</div>
+                <div class="avatar-age-badge">知性と野心</div>
+              </div>
+              <div class="avatar-card-divider"></div>
+              <div class="avatar-quote-large">「盤面を支配する理は、僕の手の中にある。」</div>
+              <div class="avatar-desc-large">若くして頭角を現した天才勝負師。知的で鋭い眼差しと冷静沈着な手札構築で、並み居る強豪を手玉に取る。</div>
+            </div>
+          </div>
+
+          <!-- 2. 少女 (Iris) -->
+          <div class="avatar-card-large" data-avatar-id="girl">
+            <div class="avatar-large-img-wrap">
+              <img src="fugo-絵柄/girl.png" onerror="this.onerror=null;" alt="ミステリアスな少女">
+              <span class="avatar-type-tag">ミステリアス系</span>
+            </div>
+            <div class="avatar-large-info">
+              <div class="avatar-header-row">
+                <div class="avatar-name-large">少女 (Iris)</div>
+                <div class="avatar-age-badge">底知れぬ直感</div>
+              </div>
+              <div class="avatar-card-divider"></div>
+              <div class="avatar-quote-large">「カードの声が聞こえる……あなたの次の一手もね。」</div>
+              <div class="avatar-desc-large">神秘的な瞳と淡いアッシュヘアの勝負師。場の呼吸を捉え、カードの声に耳を傾ける天性の直感派。</div>
+            </div>
+          </div>
+
+          <!-- 3. 歴戦の男 (Gale) -->
+          <div class="avatar-card-large" data-avatar-id="guy">
+            <div class="avatar-large-img-wrap">
+              <img src="fugo-絵柄/guy.png" onerror="this.onerror=null;" alt="熟練の勝負師">
+              <span class="avatar-type-tag">歴戦の勝負師系</span>
+            </div>
+            <div class="avatar-large-info">
+              <div class="avatar-header-row">
+                <div class="avatar-name-large">歴戦の男 (Gale)</div>
+                <div class="avatar-age-badge">百戦錬磨</div>
+              </div>
+              <div class="avatar-card-divider"></div>
+              <div class="avatar-quote-large">「小細工はいらねぇ。修羅場をくぐった数がモノを言うのさ。」</div>
+              <div class="avatar-desc-large">数多の修羅場を潜り抜けてきたベテラン。渋みと包容力のある顔つきの裏に、冷徹なまでの勝負勘を秘めている。</div>
+            </div>
+          </div>
+
+          <!-- 4. 麗人 (Carmilla) -->
+          <div class="avatar-card-large" data-avatar-id="lady">
+            <div class="avatar-large-img-wrap">
+              <img src="fugo-絵柄/lady.png" onerror="this.onerror=null;" alt="妖艶なギャンブラー">
+              <span class="avatar-type-tag">妖艶ギャンブラー系</span>
+            </div>
+            <div class="avatar-large-info">
+              <div class="avatar-header-row">
+                <div class="avatar-name-large">麗人 (Carmilla)</div>
+                <div class="avatar-age-badge">華麗なる支配</div>
+              </div>
+              <div class="avatar-card-divider"></div>
+              <div class="avatar-quote-large">「ふふ、そんな熱い視線を向けられたら……全部奪いたくなっちゃうわ。」</div>
+              <div class="avatar-desc-large">深紅とゴールドのドレスを纏う大人の女性。卓越した話術と大胆不敵な駆け引きで、対戦相手の心を狂わせる。</div>
+            </div>
+          </div>
+
+          <!-- 5. 幼姫 (Charlotte) -->
+          <div class="avatar-card-large" data-avatar-id="charlotte">
+            <div class="avatar-large-img-wrap">
+              <img src="fugo-絵柄/charlotte.png" onerror="this.onerror=null; this.src='fugo-絵柄/girl.png';" alt="幼姫シャーロット">
+              <span class="avatar-type-tag">おてんば策士系</span>
+            </div>
+            <div class="avatar-large-info">
+              <div class="avatar-header-row">
+                <div class="avatar-name-large">幼姫 (Charlotte)</div>
+                <div class="avatar-age-badge">名門の末娘</div>
+              </div>
+              <div class="avatar-card-divider"></div>
+              <div class="avatar-quote-large">「ふふん！ シャーロットちゃんに勝てると思ってんの？ 負けないんだから！」</div>
+              <div class="avatar-desc-large">名門公爵家の末娘。おてんばで生意気盛りの美少女。相手の心理を逆撫でする煽りと意表を突く奇襲が得意。</div>
+            </div>
+          </div>
+
+          <!-- 6. 科学者 (Franz) -->
+          <div class="avatar-card-large" data-avatar-id="franz">
+            <div class="avatar-large-img-wrap">
+              <img src="fugo-絵柄/franz.png" onerror="this.onerror=null; this.src='fugo-絵柄/guy.png';" alt="科学者フランツ">
+              <span class="avatar-type-tag">狂気の実験系</span>
+            </div>
+            <div class="avatar-large-info">
+              <div class="avatar-header-row">
+                <div class="avatar-name-large">科学者 (Franz)</div>
+                <div class="avatar-age-badge">アルケミスト</div>
+              </div>
+              <div class="avatar-card-divider"></div>
+              <div class="avatar-quote-large">「ククク……勝利の方程式は完成している。実験を開始しよう！」</div>
+              <div class="avatar-desc-large">白衣を纏いフラスコを携えたマッドサイエンティスト。大富豪を神の理を暴く実験と捉え、数式で盤面を解体する。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ③ 最下部に配置された出陣決定アクション -->
+        <div class="scenario-footer-actions">
+          <button class="btn btn-gold btn-avatar-decide" id="btn-avatar-decide" disabled>
+            <span>この勝負師で宮廷へ挑む ⚔️</span>
+          </button>
+        </div>
+
+        <div class="char-select-footer-bar scenario-footer-bar">
+          <span class="footer-brand">👑 ROYAL CARD GAME</span>
+          <span class="char-select-version-badge" id="scenario-version-badge-select"></span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- シナリオ画面②：シナリオマップ＆進行ステータス画面 -->
+    <div class="scenario-screen is-hidden" id="screen-map">
+      <div class="scenario-panel-container scenario-map-container">
+        
+        <div class="battle-header-plate scenario-top-header">
+          <div class="title-logo-wrap battle-logo-wrap">
+            <img src="title_logo.png" onerror="this.onerror=null;" alt="ROYAL CARD GAME" class="title-logo-img battle-logo-img">
+          </div>
+          <div class="header-plate-divider battle-plate-divider"></div>
+          <div class="rules-header">
+            <div class="rules-header-btns">
+              <button class="btn-rule-help" id="btn-map-sound-toggle">🔊 BGM ON</button>
+              <button class="btn-rule-help" id="btn-map-char-help">👥 キャラ紹介</button>
+              <button class="btn-rule-help" id="btn-map-rule-help">📖 ルール解説</button>
+              <button class="btn-rule-help btn-fullscreen-toggle" id="btn-map-fullscreen-toggle">⛶ 全画面</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-user-profile-bar">
+          <div class="map-user-profile">
+            <img id="map-user-portrait" src="fugo-絵柄/boy.png" onerror="this.onerror=null;" alt="Player">
+            <div class="map-user-details">
+              <div class="map-user-name" id="map-user-name">少年</div>
+              <div class="map-user-status" id="map-user-status">第1章：宮廷予選（進捗 0 / 3 制圧）</div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 4px;">
+            <button class="btn btn-sub" id="btn-scenario-back-title" title="スタート設定画面へ戻る">🚪 タイトル</button>
+            <button class="btn btn-sub" id="btn-scenario-reset" title="マイキャラを選び直して最初からやり直す">キャラ変更</button>
+          </div>
+        </div>
+
+        <div class="scenario-map-scroll">
+
+          <div class="map-stage-block active" id="map-stage-1">
+            <div class="stage-block-header">
+              <div class="stage-header-top-row">
+                <span class="stage-num-badge">STAGE 1</span>
+                <div class="stage-title">宮廷予選トーナメント（全3関門）</div>
+                <span class="stage-condition-badge" id="map-stage-1-condition">5試合勝負</span>
+              </div>
+              <div class="stage-sub">初期9人の貴族・戦略家がA/B/Cチームに分かれて立ちはだかる（クリックで選択可能）</div>
+            </div>
+            <div class="map-groups-grid" id="map-stage-1-groups"></div>
+          </div>
+
+          <div class="map-stage-block locked" id="map-stage-2">
+            <div class="stage-block-header">
+              <div class="stage-header-top-row">
+                <span class="stage-num-badge">STAGE 2</span>
+                <div class="stage-title">王宮の頂点・四連戦</div>
+                <span class="stage-condition-badge" id="map-stage-2-condition">5試合勝負</span>
+              </div>
+              <div class="stage-sub">若き俊英「新王」、父たる君主「王」、母たる最高峰「女王」、そして苦難の果てに覚醒せし「覚醒新王」</div>
+            </div>
+
+            <div class="map-boss-row" id="map-stage-2-boss-row">
+              <div class="map-boss-card" id="boss-card-young-king">
+                <div class="boss-card-img-wrap">
+                  <img id="boss-img-young-king" src="fugo-絵柄/young_king.png" onerror="this.onerror=null;" alt="新王">
+                  <span class="boss-status-tag" id="boss-tag-young-king">未到達</span>
+                </div>
+                <div class="boss-card-name" id="boss-name-young-king">🤴 新王 (Young King)</div>
+                <div class="boss-card-role" id="boss-role-young-king">若き俊英・第一の門番</div>
+              </div>
+
+              <div class="map-boss-card locked" id="boss-card-king">
+                <div class="boss-card-img-wrap">
+                  <img id="boss-img-king" src="fugo-絵柄/king.png" onerror="this.onerror=null;" alt="王">
+                  <span class="boss-status-tag" id="boss-tag-king">未到達</span>
+                </div>
+                <div class="boss-card-name" id="boss-name-king">🏰 王 (King)</div>
+                <div class="boss-card-role" id="boss-role-king">宮廷の絶対君主・父</div>
+              </div>
+
+              <div class="map-boss-card locked" id="boss-card-queen">
+                <div class="boss-card-img-wrap">
+                  <img id="boss-img-queen" src="fugo-絵柄/queen_bl.png" onerror="this.onerror=null;" alt="？？？">
+                  <span class="boss-status-tag" id="boss-tag-queen">シークレット</span>
+                </div>
+                <div class="boss-card-name" id="boss-name-queen">？？？</div>
+                <div class="boss-card-role" id="boss-role-queen">？？？</div>
+              </div>
+
+              <div class="map-boss-card locked" id="boss-card-awakened-king">
+                <div class="boss-card-img-wrap">
+                  <img id="boss-img-awakened-king" src="fugo-絵柄/young_bl.png" onerror="this.onerror=null;" alt="？？？">
+                  <span class="boss-status-tag" id="boss-tag-awakened-king">シークレット</span>
+                </div>
+                <div class="boss-card-name" id="boss-name-awakened-king">？？？</div>
+                <div class="boss-card-role" id="boss-role-awakened-king">？？？</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-stage-block is-hidden" id="map-stage-3">
+            <div class="stage-block-header">
+              <div class="stage-header-top-row">
+                <span class="stage-num-badge stage-badge-epic">STAGE 3</span>
+                <div class="stage-title">歴史の英傑（神話への到達）</div>
+                <span class="stage-condition-badge" id="map-stage-3-condition">5試合勝負</span>
+              </div>
+              <div class="stage-sub">王宮制圧後、時空を超えて顕現した人類最強の覇王たち</div>
+            </div>
+            <div class="map-boss-row heroes-boss-row" id="map-stage-3-boss-row"></div>
+          </div>
+
+        </div>
+
+        <div class="map-footer-launch">
+          <div class="launch-info-col">
+            <div class="launch-stage-label" id="launch-stage-label">次の試練：予選Aグループとの戦い</div>
+            <div class="launch-rule-label" id="launch-rule-label">規定試合を消化し、最低1勝＋首位（大富豪率または平均順位1位）で突破せよ！</div>
+          </div>
+          <button class="btn btn-gold btn-launch-battle" id="btn-launch-battle">
+            <span>出陣する ⚔️</span>
+          </button>
+        </div>
+
+        <div class="char-select-footer-bar scenario-footer-bar">
+          <span class="footer-brand">👑 ROYAL CARD GAME</span>
+          <span class="char-select-version-badge" id="scenario-version-badge-map"></span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- シナリオ画面③：ADV会話演出 -->
+    <div class="scenario-adv-overlay is-hidden" id="adv-overlay">
+      <div class="adv-visual-stage">
+        <div class="adv-actor-col actor-left" id="adv-player-actor">
+          <img id="adv-player-img" src="fugo-絵柄/boy.png" onerror="this.onerror=null;" alt="Player">
+        </div>
+        
+        <div class="adv-actor-col actor-right" id="adv-boss-actor">
+          <img id="adv-boss-img" src="fugo-絵柄/young_king.png" onerror="this.onerror=null;" alt="Boss">
+        </div>
+
+        <div class="adv-actor-col actor-right adv-guide-actor-plate is-hidden" id="adv-guide-actor">
+          <div class="guide-portrait-inner">
+            <div class="guide-emblem-icon">🏛️</div>
+            <div class="guide-title-label">宮廷案内役</div>
+            <div class="guide-subtitle-label">CHAMBERLAIN</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="adv-dialogue-window" id="adv-dialogue-window">
+        <div class="adv-speaker-tag" id="adv-speaker-name">宮廷案内役</div>
+        <div class="adv-dialogue-text" id="adv-dialogue-text">
+          「宮廷へようこそ。あなたの戦いが始まります。」
+        </div>
+        <div class="adv-tap-prompt">TAP / クリックで進む ▼</div>
+        <button class="adv-btn-skip" id="adv-btn-skip">SKIP ▶▶</button>
+      </div>
+
+      <div class="adv-footer-decor">
+        <div class="adv-footer-logo-wrap">
+          <span class="footer-brand">👑 ROYAL CARD GAME</span>
+        </div>
+        <div class="adv-footer-version-wrap">
+          <span class="char-select-version-badge" id="adv-version-badge"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 勝利演出ポップアップ -->
+    <div class="victory-popup-overlay" id="victory-popup">
+      <div class="victory-popup-content">
+        <img id="victory-portrait" src="" onerror="this.onerror=null;" alt="">
+        <div class="victory-popup-label">🏆 WINNER 🏆</div>
+        <div class="victory-popup-name" id="victory-name"></div>
+      </div>
+    </div>
+
+    <!-- ヘッダーエリア（対戦画面） -->
+    <div id="header-area">
+      <div class="battle-header-plate">
+        <div class="title-logo-wrap battle-logo-wrap">
+          <img src="title_logo.png" onerror="this.onerror=null;" alt="ROYAL CARD GAME" class="title-logo-img battle-logo-img">
+        </div>
+        <div class="header-plate-divider battle-plate-divider"></div>
+        <div class="rules-header">
+          <div class="rules-header-btns">
+            <button class="btn-rule-help" id="sound-toggle-btn">🔊 BGM ON</button>
+            <button class="btn-rule-help" id="char-help-btn">👥 キャラ紹介</button>
+            <button class="btn-rule-help" id="rule-toggle-btn">📖 ルール解説</button>
+            <button class="btn-rule-help btn-fullscreen-toggle" id="fullscreen-btn">⛶ 全画面</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="rules-panel" class="rules-panel">
+        <div class="header-status-row" id="eval-meter-btn" title="クリックで詳細戦況グラフを表示">
+          <div class="eval-meter-left">
+            <span class="eval-trophy-icon">🏆</span>
+            <span class="eval-title-text">勝利予想</span>
+          </div>
+
+          <div class="eval-rates-grid" id="eval-rates-grid"></div>
+
+          <div class="ai-status-orb-btn" id="ai-status-orb" title="クリックでデバッグログを表示">
+            <span class="ai-brain-icon">🧠</span>
+            <span class="ai-orb-label" id="ai-orb-label">AI: 待機中</span>
+            <span class="ai-orb-dot status-offline" id="ai-orb-dot"></span>
+          </div>
+        </div>
+
+        <div class="practice-progress-bar is-hidden" id="practice-progress-badge">
+          <span class="practice-icon" id="progress-mode-icon">⚔️</span>
+          <span id="practice-progress-text">第 1 / 10 試合（練習モード）</span>
+        </div>
+
+        <div class="rules-list-container">
+          <ul class="rules-list">
+            <li>♦3保持者が最初の親</li>
+            <li id="rule-list-exchange">カード交換: あり (座席継続)</li>
+            <li>都落ち</li>
+            <li>禁止あがり</li>
+            <li>革命</li>
+            <li>8切</li>
+            <li>11バック</li>
+            <li>ジョーカー / スペード3返し</li>
+            <li id="rule-list-pass">パス制限なし</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- キャラクター紹介モーダル（勝負師全6名完備・宮廷世界観統一版） -->
+    <div class="modal-overlay" id="char-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title">キャラクター紹介</div>
+          <button class="modal-close" id="modal-char-close-x">&times;</button>
+        </div>
+        <div class="modal-body">
+
+          <!-- ① あなたの分身・勝負師アバター（全6名） -->
+          <div class="scenario-category-header" style="margin-bottom: 6px;">
+            <span class="category-icon">👑</span>
+            <span class="category-title" style="color: #ffd700; font-weight: 800; font-size: 13px;">あなたの分身・勝負師アバター（全6名）</span>
+          </div>
+          
+          <div class="char-intro-item" data-char-id="BOY">
+            <img class="char-intro-portrait" src="fugo-絵柄/boy.png" onerror="this.onerror=null;" alt="少年">
+            <div class="char-intro-text">
+              <div class="rule-item-title">👦 少年 (Leo) - 若き天才・知的計算派</div>
+              <div>若くして頭角を現した天才勝負師。知的で鋭い眼差しと冷静沈着な手札構築で、並み居る強豪を手玉に取ります。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="GIRL">
+            <img class="char-intro-portrait" src="fugo-絵柄/girl.png" onerror="this.onerror=null;" alt="少女">
+            <div class="char-intro-text">
+              <div class="rule-item-title">👧 少女 (Iris) - 底知れぬ直感・神秘派</div>
+              <div>神秘的な瞳と淡いアッシュヘアの勝負師。場の呼吸を捉え、カードの声に耳を傾ける天性の直感で勝利を導きます。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="GUY">
+            <img class="char-intro-portrait" src="fugo-絵柄/guy.png" onerror="this.onerror=null;" alt="歴戦の男">
+            <div class="char-intro-text">
+              <div class="rule-item-title">🧔 歴戦の男 (Gale) - 百戦錬磨・剛胆勝負</div>
+              <div>数多の修羅場を潜り抜けてきたベテラン。包容力のある顔つきの裏に、冷徹なまでの勝負勘と豪快な一撃を秘めています。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="LADY">
+            <img class="char-intro-portrait" src="fugo-絵柄/lady.png" onerror="this.onerror=null;" alt="麗人">
+            <div class="char-intro-text">
+              <div class="rule-item-title">💃 麗人 (Carmilla) - 華麗なる支配・心理戦</div>
+              <div>深紅とゴールドのドレスを纏う大人の女性。卓越した話術と大胆不敵な駆け引きで、対戦相手の心を翻弄します。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="CHARLOTTE">
+            <img class="char-intro-portrait" src="fugo-絵柄/charlotte.png" onerror="this.onerror=null; this.src='fugo-絵柄/girl.png';" alt="幼姫">
+            <div class="char-intro-text">
+              <div class="rule-item-title">🎀 幼姫 (Charlotte) - おてんば策士・奇襲派</div>
+              <div>名門公爵家の末娘。生意気盛りの美少女勝負師。相手の心理を逆撫でする煽りと意表を突く奇襲で盤面をかき乱します。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="FRANZ">
+            <img class="char-intro-portrait" src="fugo-絵柄/franz.png" onerror="this.onerror=null; this.src='fugo-絵柄/guy.png';" alt="科学者">
+            <div class="char-intro-text">
+              <div class="rule-item-title">🧪 科学者 (Franz) - 狂気の論理方程式・実験派</div>
+              <div>白衣を纏いフラスコを携えたマッドサイエンティスト。大富豪を神の理を暴く実験と捉え、厳密な数式で盤面を解体します。</div>
+            </div>
+          </div>
+
+          <!-- ② 宮廷貴族・対戦相手 -->
+          <div class="scenario-category-header" style="margin-top: 14px; margin-bottom: 6px;">
+            <span class="category-icon">🏛️</span>
+            <span class="category-title" style="color: #ffd700; font-weight: 800; font-size: 13px;">宮廷の初期貴族・戦略家（9名）</span>
+          </div>
+
+          <div class="char-intro-item" data-char-id="DUKE">
+            <img class="char-intro-portrait" data-char-img="DUKE" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">👑 公爵 (Duke) - 強カード温存慎重派</div>
+              <div>強力なカード（Aや2）を温存し、手札後半で一気に勝負をかける重厚なプレイスタイルです。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="MARQUIS">
+            <img class="char-intro-portrait" data-char-img="MARQUIS" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">🍷 侯爵 (Marquis) - スマートパス・スコア重視派</div>
+              <div>一枚ごとの価値と手札バランスを計算し、不利な小競り合いはスマートにパスして手札を守るエレガント派。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="COUNT">
+            <img class="char-intro-portrait" data-char-img="COUNT" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">📜 伯爵 (Count) - フェーズ可変策略家</div>
+              <div>序盤は温存し、手札が5枚以下になると強力なカードを惜しみなく連打する変則的な策略家です。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="KNIGHT">
+            <img class="char-intro-portrait" data-char-img="KNIGHT" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">⚔️ 騎士 (Knight) - 愚直最弱順勝負</div>
+              <div>駆け引きをせず、常に「今出せる中で最も弱いカード」を愚直に出していく直球勝負派です。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="MERCHANT">
+            <img class="char-intro-portrait" data-char-img="MERCHANT" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">⚖️ 商人 (Merchant) - ペア至上主義商人</div>
+              <div>ペア（2枚出し）やセットの構築を好み、同じ数字のカードを単発で切り崩すことを極端に嫌います。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="SCHOLAR">
+            <img class="char-intro-portrait" data-char-img="SCHOLAR" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">📖 学者 (Scholar) - 確定勝ち観察分析</div>
+              <div>残存カードを分析し、相手が複数出しをしてきた場合に合わせて的確なカウンターを狙います。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="STRATEGIST">
+            <img class="char-intro-portrait" data-char-img="STRATEGIST" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">♟️ 軍師 (Strategist) - 親権妨害コントロール</div>
+              <div>他プレイヤーの手札が残り少なくなると「8切り」や強カードで親権を奪い、あがりを容赦なく阻止します。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="REVOLUTIONARY">
+            <img class="char-intro-portrait" data-char-img="REVOLUTIONARY" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">🔥 革命家 (Revolutionary) - 革命・8切り特化</div>
+              <div>4枚以上のペアがあれば最優先で「革命」を狙い、さらに「8切り」を多用して場を荒らします。</div>
+            </div>
+          </div>
+          <div class="char-intro-item" data-char-id="JESTER">
+            <img class="char-intro-portrait" data-char-img="JESTER" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">🤡 道化師 (Jester) - 予測不能トリッキー</div>
+              <div>気まぐれに強カードを出したりパスしたりと、セオリーの読めない奇策で場を混乱させます。</div>
+            </div>
+          </div>
+
+          <!-- ③ 王宮の頂点グループ -->
+          <div class="scenario-category-header" style="margin-top: 14px; margin-bottom: 6px;">
+            <span class="category-icon">🏰</span>
+            <span class="category-title" style="color: #ffd700; font-weight: 800; font-size: 13px;">王宮の頂点グループ（君主・王族）</span>
+          </div>
+
+          <div class="char-intro-item" data-char-id="KING">
+            <img class="char-intro-portrait" data-char-img="KING" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">🏰 王 (King) - 王者の絶対直感 ＆ 終盤完全先読み</div>
+              <div>宮廷の君主にして新王の父。研ぎ澄まされた王者の直感と、残り5手から一切のミスなくゴールまで駆け抜ける絶対の君主です。</div>
+            </div>
+          </div>
+          <div class="char-intro-item is-locked-char" data-char-id="BEGINNER_AI">
+            <img class="char-intro-portrait" data-char-img="BEGINNER_AI" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">🤴 新王 (Young King) - 直感と先読みの若き俊英</div>
+              <div>現国王の一人息子（30歳）。母の直感と父の先読みを受け継ぐ若きエリート。王宮決戦の先陣として立ちはだかる俊英AI。</div>
+            </div>
+          </div>
+          <div class="char-intro-item is-locked-char" data-char-id="SUPER_AI">
+            <img class="char-intro-portrait" data-char-img="SUPER_AI" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">👸 女王 (Queen) - 千変万化の深謀遠慮・宮廷の真の実力者</div>
+              <div>現国王の妃にして新王の母（52歳）。あらゆる展開を何千通りも読み尽くす深謀遠慮。隙のないペア保持と冷徹な手札管理で迎え撃つ最高峰の実力者。</div>
+            </div>
+          </div>
+          <div class="char-intro-item is-locked-char" data-char-id="AWAKENED_KING">
+            <img class="char-intro-portrait" data-char-img="AWAKENED_KING" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">👑 覚醒新王 (Awakened King) - 研ぎ澄まされし極限の読み・新時代の覇王</div>
+              <div>父と母の敗北という試練を背負い、髭を蓄え真の君主として再誕した姿。未来の勝敗分岐を極限まで読み切り、一切の油断なくあがりへ直行する絶対覇王。</div>
+            </div>
+          </div>
+
+          <!-- ④ 歴史の英傑 -->
+          <div class="scenario-category-header" style="margin-top: 14px; margin-bottom: 6px;">
+            <span class="category-icon">⚡</span>
+            <span class="category-title" style="color: #ffd700; font-weight: 800; font-size: 13px;">歴史の英傑（神話・覇王）</span>
+          </div>
+
+          <div class="char-intro-item is-locked-char" data-char-id="NOBUNAGA">
+            <img class="char-intro-portrait" data-char-img="NOBUNAGA" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">⚔️ 織田信長 (Nobunaga) - 親番三段撃ち速攻</div>
+              <div>戦国の覇王。無駄な8切り暴発を排し、勝機にのみ8切りを叩き込んで親番を強奪。低位ペア連打（三段撃ち）で一気にゲームを終わらせる電光石火の速攻AI。</div>
+            </div>
+          </div>
+          <div class="char-intro-item is-locked-char" data-char-id="SHOTOKU">
+            <img class="char-intro-portrait" data-char-img="SHOTOKU" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">🔮 聖徳太子 (Shotoku) - 完全傾聴・大調和</div>
+              <div>古代日本の大賢人。場のカードと全員のパス履歴から手札を完全逆算。算術的最弱順消化と革命返しによる大調和、ジョーカー単騎への♠3返しで物理的に上がりを遮断する読心型AI。</div>
+            </div>
+          </div>
+          <div class="char-intro-item is-locked-char" data-char-id="SHI_HUANGDI">
+            <img class="char-intro-portrait" data-char-img="SHI_HUANGDI" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">🏛️ 秦の始皇帝 (Shi Huangdi) - 法家統制・手札圧縮</div>
+              <div>中華統一を果たした始皇帝。手札が多い段階での強力カード単騎出しを法で禁じ、規格通りのセット圧縮で大貧民率を激減させて最後に刈り取る統制型AI。</div>
+            </div>
+          </div>
+          <div class="char-intro-item is-locked-char" data-char-id="ALEXANDER">
+            <img class="char-intro-portrait" data-char-img="ALEXANDER" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">🛡️ アレク王 (Alexander) - 不敗の電撃戦突撃</div>
+              <div>世界帝国を築いた軍事の天才。ペアや3カードを怒涛の勢いで叩き込み、勝負どころから一瞬で駆け抜ける不敗の電撃速攻AI。</div>
+            </div>
+          </div>
+          <div class="char-intro-item is-locked-char" data-char-id="GILGAMESH">
+            <img class="char-intro-portrait" data-char-img="GILGAMESH" src="" onerror="this.onerror=null;" alt="">
+            <div class="char-intro-text">
+              <div class="rule-item-title">👑 ギルガメッシュ (Gilgamesh) - 神話の全知全能・天罰封殺</div>
+              <div>最古の神話に座す原初の覇王。相手の手札状況を神の眼で完全に見透かし、相手のあがり手を天罰で徹底的に封殺してノーミスで刈り取る神話の絶対者。</div>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button class="btn-modal-close" id="modal-char-close-btn">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ルール解説モーダル -->
+    <div class="modal-overlay" id="rule-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title">宮廷規則 ＆ ルール解説</div>
+          <button class="modal-close" id="modal-close-x">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="rule-item">
+            <div class="rule-item-title">① 基本ルールとカードの強さ (Card Strength)</div>
+            <div>
+              大富豪は、手札を早く出し切ってあがった順に階級が決まるトランプゲームです。<br>
+              ・<strong>通常の強さ</strong>: <strong>3 &lt; 4 &lt; 5 &lt; 6 &lt; 7 &lt; 8 &lt; 9 &lt; 10 &lt; J &lt; Q &lt; K &lt; A &lt; 2 &lt; 🃏 JOKER</strong><br>
+              ・場に出ているカードより強いカードを同じ枚数ずつ出していきます。<br>
+              ・出せるカードがない場合や温存したい場合は、回数無制限でパスが可能です。
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-item-title">② 配札と最初の親 (Dealing & First Turn)</div>
+            <div>
+              ジョーカー2枚を含む全54枚のカードを4人に均等配札します（14枚が2人、13枚が2人）。<br>
+              ゲーム開始時（交換完了後）、手札に「<strong>♦3</strong>」を持っているプレイヤーが自動的に最初の親となり、好きなカードを選んで場に出すことができます。
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-item-title">③ 階級とカード交換 (Rank & Card Exchange)</div>
+            <div>
+              対戦終了時の順位に応じて、<strong>大富豪（1位）・富豪（2位）・貧民（3位）・大貧民（4位）</strong>の階級が確定します。<br>
+              ・<strong>カード交換「あり」</strong>：毎試合同じ座席を継続し、試合開始時に以下のカード交換を行います。<br>
+              　- <strong>大富豪 ⇆ 大貧民</strong>：大貧民は【最強カード2枚】を献上し、大富豪は【不要なカード2枚】を譲渡します。<br>
+              　- <strong>富豪 ⇆ 貧民</strong>：貧民は【最強カード1枚】を献上し、富豪は【不要なカード1枚】を譲渡します。<br>
+              ・<strong>カード交換「なし」</strong>：カード交換を行わず、毎試合座席がシャッフルされ、常に直接配札から開始されます。
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-item-title">④ 宮廷の特殊役 (Special Rules)</div>
+            <div>
+              ・<strong>8切り (Eight Stop)</strong>: 「8」を含むカードを出すと即座に場が流れ、自分の親番から再開できます。<br>
+              ・<strong>11バック (Eleven Back)</strong>: 「J」を含むカードが出されると、その場が流れるまで一時的に強弱が逆転します。<br>
+              ・<strong>革命 (Revolution)</strong>: 同じ数字を同時に4枚以上出すと革命が発生！ゲーム終了までカードの強さが完全に逆転します（<strong>2 &lt; A ... &lt; 3 &lt; 🃏</strong>）。再度4枚出しで元に戻ります（革命返し）。<br>
+              ・<strong>🃏 ジョーカー (Joker)</strong>: 「太陽」と「月」の2枚が存在し、単騎では最強札として君臨します。<br>
+              ・<strong>♠3返し (Spade 3 Return)</strong>: 場のカードが「ジョーカー単騎」の時に限り、「♠3」単騎で打ち破ることができます。
+            </div>
+          </div>
+
+          <div class="rule-item rule-item-highlight">
+            <div class="rule-item-title">⑤ ⚠️ 禁止あがり（反則負け・最下位確定）</div>
+            <div>
+              本格競技ルールに準拠し、手札の最後の1手として以下のカードを出してあがることは<strong>重大な反則</strong>となります。<br>
+              違反したプレイヤーはその瞬間に<strong>即失格となり、第4位（大貧民）へ強制転落</strong>します。<br>
+              ・<strong>通常時（平時・11バック中）</strong>: <strong>「2」「8」「JOKER」</strong>を含むあらゆるあがり手<br>
+              ・<strong>革命中</strong>: <strong>「3」「8」「JOKER」</strong>を含むあらゆるあがり手<br>
+              ※<strong>11バック時</strong>は強弱が一時反転しますが、混乱防止のためあがり判定は通常通り<strong>「2・8・JOKER」が禁止</strong>となります。<br>
+              ※<strong>スペードの3</strong>は特殊扱いを排し、他の3（♥♦♣）と全く同等に扱われます（平時のあがりは合法、革命時は禁止）。<br>
+              ※<strong>4枚出し革命による同時あがり</strong>は、出した瞬間に革命成立となるため、3の4枚出しあがりは禁止、2の4枚出しあがりは革命返しで通常に戻るため禁止となります。
+            </div>
+          </div>
+
+          <div class="rule-item rule-item-highlight">
+            <div class="rule-item-title">⑥ 👑 都落ち（みやこおち・前大富豪即失格）</div>
+            <div>
+              前回の試合で【大富豪】だったプレイヤーは、次の試合で<strong>連続して第1位（大富豪）でゴールしなければ即座に失格</strong>となります。<br>
+              他のいずれかのプレイヤーが先にあがった瞬間、前大富豪は手札の枚数に関わらず<strong>即座に都落ちとなり、第4位（大貧民）へ転落</strong>します。
+            </div>
+          </div>
+
+          <div class="rule-item rule-item-highlight">
+            <div class="rule-item-title">⑦ 👑 3つのプレイモードについて</div>
+            <div style="margin-bottom: 6px;">本作には、プレイスタイルに合わせた3つの独立した対戦モードが搭載されています。</div>
+            <ul class="scenario-rule-list" style="margin-top: 4px;">
+              <li>
+                <strong>⚔️ 練習モード (手動対戦 ＆ キャラインサイト):</strong><br>
+                あなた自身が手札を選んで戦うメインモードです。対戦中、「🤖 代行: ON」に切り替えることで、あなたが選択したキャラクター本来の固有AIが打牌を担当し、AIの思考法を学習できます。
+              </li>
+              <li>
+                <strong>🤖 観戦モード (AI自動 ＆ 高速観察):</strong><br>
+                プレイヤー席を含む4席すべてをAIが操作する高速対局モードです。「⏸ 一時停止 / ▶ 再開」および「倍速切り替え（1x〜3x）」を完備しています。
+              </li>
+              <li>
+                <strong>📜 シナリオモード (物語出陣 ＆ 完全自力勝負):</strong><br>
+                6人の勝負師から分身を選び、予選から王族、歴史の英雄たちを打ち倒して真の【大富豪王】を目指す物語モードです。公平な実力勝負のため「AI代行」は完全禁止となっています。
+              </li>
+            </ul>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-item-title">⑧ 💾 オートセーブ（AUTO SAVE）と再開の仕様</div>
+            <div style="margin-bottom: 4px;">モードによってセーブと再開の仕組みが異なります：</div>
+            <ul class="scenario-rule-list" style="margin-top: 4px;">
+              <li>
+                <strong>⚔️ 練習モード / 観戦モードの場合:</strong><br>
+                1手打牌・パスするごと、および試合終了インターバルに手札・場のカード・点数が自動保存されます。タイトル画面の「📂 前回の続きから再開」を押すことで、直前の局面（第〇手）から寸分違わず対局を再開できます。
+              </li>
+              <li>
+                <strong>📜 シナリオモードの場合:</strong><br>
+                関門（ステージ）をクリアした瞬間に進捗が自動保存されます。対局の途中で中断した場合は公平性を保つためその関門の「第1試合からやり直し」となります。
+              </li>
+            </ul>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button class="btn-modal-close" id="modal-close-btn">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 戦績＆総合ランキングモーダル（2タブ構成） -->
+    <div class="modal-overlay" id="stats-modal">
+      <div class="modal-content modal-wide">
+        <div class="modal-header">
+          <div class="modal-title">宮廷格付け ＆ 戦績記録</div>
+          <button class="modal-close" id="modal-stats-close-x">&times;</button>
+        </div>
+        <div class="modal-tabs">
+          <button class="modal-tab-btn active" id="tab-my-stats-btn">👤 あなたの個人戦績</button>
+          <button class="modal-tab-btn" id="tab-all-ranking-btn">👑 宮廷総合ランキング</button>
+        </div>
+        <div class="modal-body" id="stats-body"></div>
+        <div class="modal-footer">
+          <button class="btn-modal-danger btn-left" id="modal-stats-clear-btn">👤 通算戦績のみリセット</button>
+          <button class="btn-modal-danger btn-left is-hidden" id="modal-unlock-clear-btn" style="margin-left: 4px;">🔓 キャラ解放状況を初期化</button>
+          <button class="btn-modal-close" id="modal-stats-close-btn">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 練習・観戦 最終総合結果モーダル -->
+    <div class="modal-overlay" id="practice-finish-modal">
+      <div class="modal-content modal-wide modal-clear-gorgeous">
+        <div class="modal-winner-plate is-champion-plate is-tier2-champion" id="practice-finish-winner-plate">
+          <div class="champion-crown-overlay">👑</div>
+          <img class="modal-winner-img" id="practice-finish-winner-img" src="fugo-絵柄/king.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" alt="Champion">
+          <div class="modal-winner-info-col">
+            <div class="modal-winner-title" id="practice-finish-winner-title">👑 TOURNAMENT CHAMPION 👑</div>
+            <div class="modal-winner-name" id="practice-finish-winner-name">王 (King)</div>
+          </div>
+        </div>
+
+        <div class="modal-header modal-header-with-actions" style="margin-top: 14px;">
+          <div class="modal-title" id="practice-finish-title">🏆 総合決着 🏆</div>
+          <div class="modal-header-btns">
+            <button class="btn-rule-help btn-fullscreen-toggle" id="practice-finish-fullscreen-btn">⛶ 全画面</button>
+          </div>
+        </div>
+        
+        <div class="modal-body">
+          <div style="text-align: center; margin-bottom: 8px; color: #fff3a8; font-size: 13px;" id="practice-finish-sub">
+            全試合が終了しました！対戦ログは正常に記録されました。
+          </div>
+
+          <div class="practice-chart-wrapper" id="practice-finish-chart-wrapper">
+            <div class="practice-chart-header">
+              <span class="practice-chart-title">📈 全試合の順位推移チャート (1位〜4位)</span>
+              <div class="practice-chart-legend" id="practice-finish-chart-legend"></div>
+            </div>
+            <div class="practice-canvas-container">
+              <canvas id="practice-finish-chart" width="600" height="180"></canvas>
+            </div>
+          </div>
+
+          <div class="ranking-table-container" id="practice-finish-table-wrap"></div>
+
+          <div class="practice-result-save-actions">
+            <div class="result-copy-csv-row">
+              <button class="btn btn-sub btn-result-act" id="btn-copy-practice-summary">
+                📋 結果テキストをコピー
+              </button>
+              <button class="btn btn-sub btn-result-act" id="btn-download-practice-csv">
+                📊 成績表CSVを保存
+              </button>
+            </div>
+            
+            <div class="result-jsonl-row">
+              <button class="btn btn-gold btn-practice-download-gold" id="btn-download-practice-jsonl">
+                📥 対戦ログを保存 (JSONL)
+              </button>
+            </div>
+
+            <div class="practice-save-status-msg is-hidden" id="practice-save-status-msg"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-sub btn-result-act" id="btn-open-replay-practice" style="margin-bottom: 6px; border-color: #ffd700; color: #ffd700;">
+            📜 対局リプレイ ＆ 勝敗因分析を見る
+          </button>
+          <button class="btn btn-modal-close" id="btn-practice-finish-close">閉じて戻る</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 試合データ詳細ビューア -->
+    <div class="modal-overlay" id="log-viewer-modal">
+      <div class="modal-content modal-extra-wide">
+        <div class="modal-header">
+          <div class="modal-title">🔍 試合データ詳細ビューア</div>
+          <button class="modal-close" id="modal-log-viewer-close-x">&times;</button>
+        </div>
+        <div class="log-viewer-nav">
+          <div class="log-viewer-nav-controls">
+            <button class="btn-log-nav" id="btn-log-prev">◀ 前の試合</button>
+            <select class="log-game-select" id="log-game-select"></select>
+            <button class="btn-log-nav" id="btn-log-next">次の試合 ▶</button>
+          </div>
+          <div class="log-episode-summary" id="log-episode-summary"></div>
+        </div>
+        <div class="modal-body modal-body-log">
+          <div class="step-preview-scroll" id="modal-step-table-wrap"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-modal-close" id="modal-log-viewer-close-btn">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 画面内デバッグ・ログコンソールモーダル -->
+    <div class="modal-overlay" id="debug-log-modal">
+      <div class="modal-content modal-extra-wide">
+        <div class="modal-header">
+          <div class="modal-title">📜 デバッグ ＆ AI通信ログ</div>
+          <button class="modal-close" id="modal-debug-log-close-x">&times;</button>
+        </div>
+        <div class="debug-log-toolbar">
+          <div class="debug-status-summary" id="debug-status-summary">サーバー: 確認中...</div>
+          <div class="debug-actions">
+            <button class="btn-debug-act btn-debug-copy" id="btn-copy-logs">📋 全コピー</button>
+            <button class="btn-debug-act btn-debug-clear" id="btn-clear-logs">🗑️ クリア</button>
+          </div>
+        </div>
+        <div class="modal-body modal-body-debug">
+          <div class="debug-log-container" id="debug-log-container"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-modal-close" id="modal-debug-log-close-btn">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 戦況分析モーダル -->
+    <div class="modal-overlay" id="eval-modal">
+      <div class="modal-content modal-wide">
+        <div class="modal-header">
+          <div class="modal-title">📊 リアルタイム戦況分析 ＆ 軍師インサイト</div>
+          <button class="modal-close" id="modal-eval-close-x">&times;</button>
+        </div>
+        <div class="modal-body" id="eval-modal-body"></div>
+        <div class="modal-footer">
+          <button class="btn-modal-close" id="modal-eval-close-btn">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 更新履歴モーダル -->
+    <div class="modal-overlay" id="version-modal">
+      <div class="modal-content modal-medium">
+        <div class="modal-header">
+          <div class="modal-title">📜 システム更新履歴</div>
+          <button class="modal-close" id="modal-version-close-x">&times;</button>
+        </div>
+        <div class="modal-body" id="version-modal-body"></div>
+        <div class="modal-footer">
+          <button class="btn-modal-close" id="modal-version-close-btn">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 途中決着ダイアログ -->
+    <div class="modal-overlay" id="next-game-modal">
+      <div class="modal-content modal-next-game-compact modal-wide">
+        <div class="modal-winner-plate">
+          <img id="modal-winner-portrait" class="modal-winner-img" src="fugo-絵柄/king.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" alt="Winner">
+          <div class="modal-winner-info-col">
+            <div class="modal-winner-title">👑 MATCH WINNER 👑</div>
+            <div class="modal-winner-name" id="modal-winner-name">---</div>
+          </div>
+        </div>
+
+        <div class="modal-header modal-header-with-actions" style="margin-top: 14px;">
+          <div class="modal-title" id="next-game-modal-header-title">試合決着・途中成績集計</div>
+          <div class="modal-header-btns">
+            <button class="btn-rule-help btn-fullscreen-toggle" id="next-game-fullscreen-btn">⛶ 全画面</button>
+          </div>
+        </div>
+
+        <div class="modal-body modal-body-next-game">
+          <div class="interim-match-status-banner" id="next-game-match-banner">
+            第 1 / 10 試合 終了
+          </div>
+
+          <div class="practice-chart-wrapper" id="next-game-chart-wrapper">
+            <div class="practice-chart-header">
+              <span class="practice-chart-title">📈 各参加者の順位推移グラフ (1位〜4位)</span>
+              <div class="practice-chart-legend" id="next-game-chart-legend"></div>
+            </div>
+            <div class="practice-canvas-container">
+              <canvas id="next-game-chart" width="600" height="150"></canvas>
+            </div>
+          </div>
+
+          <div class="ranking-table-container" id="next-game-ranking-wrap"></div>
+          <p class="next-game-prompt" id="next-game-prompt-text">次の試合へ進みます：</p>
+        </div>
+
+        <div class="modal-footer next-game-footer">
+          <button class="btn btn-sub btn-next-game-stats" id="btn-open-replay-normal" style="border-color: #ffd700; color: #ffd700; width: 100%; height: 32px; font-weight: 800;">
+            📜 直前対局のリプレイ ＆ 勝敗因分析を見る
+          </button>
+          
+          <div class="next-game-action-row" id="match-next-game-actions" style="width: 100%;">
+            <button class="btn btn-gold btn-next-match-seat" id="btn-next-match-proceed" style="width: 100%;">
+              <span class="btn-icon" id="next-match-btn-icon">⚔️</span>
+              <span class="btn-text" id="next-match-btn-text">次の試合へ進む</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- シナリオモーダル①：ステージ制覇 / 敗北決着リザルト -->
+    <div class="modal-overlay" id="modal-stage-clear">
+      <div class="modal-content modal-next-game-compact modal-clear-gorgeous">
+        <div class="modal-winner-plate" id="stage-clear-winner-plate">
+          <div class="champion-crown-overlay">👑</div>
+          <img class="modal-winner-img" id="stage-clear-winner-img" src="fugo-絵柄/boy.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" alt="Winner">
+          <div class="modal-winner-info-col">
+            <div class="modal-winner-title">👑 CHAMPION 👑</div>
+            <div class="modal-winner-name" id="stage-clear-winner-name">少年</div>
+          </div>
+        </div>
+
+        <div class="modal-header modal-header-with-actions" style="margin-top: 14px;">
+          <div class="modal-title" id="clear-result-title">関門突破！制覇達成</div>
+          <div class="modal-header-btns">
+            <button class="btn-rule-help btn-fullscreen-toggle" id="stage-clear-fullscreen-btn">⛶ 全画面</button>
+          </div>
+        </div>
+        <div class="modal-body modal-body-next-game">
+          <div class="clear-crown-icon" id="clear-result-icon">👑</div>
+          <div class="clear-sub-msg" id="clear-result-msg">見事、規定条件を達成して次の試練への道が開かれました。</div>
+
+          <div class="practice-chart-wrapper" id="stage-clear-chart-wrapper">
+            <div class="practice-chart-header">
+              <span class="practice-chart-title">📈 関門内全試合の順位推移チャート (1位〜4位)</span>
+              <div class="practice-chart-legend" id="stage-clear-chart-legend"></div>
+            </div>
+            <div class="practice-canvas-container">
+              <canvas id="stage-clear-chart" width="600" height="150"></canvas>
+            </div>
+          </div>
+
+          <div class="clear-scores-table" id="clear-scores-table"></div>
+
+          <div class="scenario-grand-save-box is-hidden" id="scenario-grand-save-box" style="margin-top: 10px; width: 100%;">
+            <button class="btn btn-gold btn-practice-download-gold" id="btn-scenario-download-jsonl" style="width: 100%; height: 42px; font-size: 13.5px;">
+              📥 英雄の全対戦ログを保存 (JSONL)
+            </button>
+            <div class="practice-save-status-msg is-hidden" id="scenario-save-status-msg" style="margin-top: 6px;"></div>
+          </div>
+        </div>
+        <div class="modal-footer next-game-footer">
+          <button class="btn btn-sub btn-next-game-stats" id="btn-open-replay-scenario" style="margin-bottom: 4px; border-color: #ffd700; color: #ffd700; width: 100%;">
+            📜 対局リプレイ ＆ 勝敗因分析を見る
+          </button>
+          <button class="btn btn-gold btn-next-match-seat" id="btn-return-to-map">
+            <span class="btn-icon">🗺️</span>
+            <span class="btn-text">シナリオマップへ進む</span>
+          </button>
+          <button class="btn btn-gold btn-next-match-seat is-hidden" id="btn-retry-stage" style="margin-top: 4px;">
+            <span class="btn-icon">⚔️</span>
+            <span class="btn-text">もう一度この関門に挑戦する</span>
+          </button>
+          <button class="btn btn-sub is-hidden" id="btn-restart-scenario" style="margin-top: 4px; width: 100%;">
+            <span>👑 最初からもう一度挑戦する</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- シナリオモーダル②：連続試合インターバル -->
+    <div class="modal-overlay" id="modal-scenario-next-match">
+      <div class="modal-content modal-next-game-compact modal-clear-gorgeous">
+        <div class="modal-winner-plate" id="next-match-winner-plate">
+          <img class="modal-winner-img" id="next-match-winner-img" src="fugo-絵柄/boy.png" onerror="this.onerror=null;" alt="Winner">
+          <div class="modal-winner-info-col">
+            <div class="modal-winner-title">⚔️ WINNER ⚔️</div>
+            <div class="modal-winner-name" id="next-match-winner-name">少年</div>
+          </div>
+        </div>
+
+        <div class="modal-header" style="margin-top: 14px;">
+          <div class="modal-title" id="next-match-modal-title">第 1 試合 決着</div>
+        </div>
+        <div class="modal-body modal-body-next-game">
+          <div class="clear-crown-icon">⚔️</div>
+          <div class="clear-sub-msg" id="next-match-modal-msg">第 1 試合が決着しました。</div>
+          <div class="clear-scores-table" id="next-match-scores-table"></div>
+        </div>
+        <div class="modal-footer next-game-footer">
+          <button class="btn btn-gold btn-scenario-proceed-next-game">
+            <span class="btn-icon">⚔️</span>
+            <span class="btn-text">次の試合へ進む</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- シナリオモーダル③：キャラクター紹介（勝負師全6名完備・宮廷世界観統一版） -->
+    <div class="modal-overlay" id="modal-scenario-chars">
+      <div class="modal-content modal-wide">
+        <div class="modal-header">
+          <div class="modal-title">👥 キャラクター紹介</div>
+          <button class="modal-close" id="modal-scenario-chars-close-x">✕</button>
+        </div>
+        
+        <div class="modal-body scenario-chars-modal-body">
+          <div class="scenario-current-rivals-box is-hidden" id="scenario-current-rivals-box">
+            <div class="scenario-rivals-header">
+              <span class="rivals-icon">⚔️</span>
+              <span class="rivals-title">現在 対峙している対戦相手</span>
+              <span class="rivals-tag">卓上交戦中</span>
+            </div>
+            <div class="scenario-rivals-grid" id="scenario-current-rivals-grid"></div>
+          </div>
+
+          <!-- ① 操作可能な勝負師アバター（全6名） -->
+          <div class="scenario-char-category-section">
+            <div class="scenario-category-header">
+              <span class="category-icon">👑</span>
+              <span class="category-title">操作可能な勝負師アバター（全6名）</span>
+            </div>
+            <div class="scenario-char-cards-grid" id="category-grid-avatars"></div>
+          </div>
+
+          <!-- ② 宮廷の初期貴族・戦略家（予選関門の9名） -->
+          <div class="scenario-char-category-section">
+            <div class="scenario-category-header">
+              <span class="category-icon">🏛️</span>
+              <span class="category-title">宮廷の初期貴族・戦略家（予選関門の9名）</span>
+            </div>
+            <div class="scenario-char-cards-grid" id="category-grid-nobles"></div>
+          </div>
+
+          <!-- ③ 王宮の頂点グループ（君主・王族の4名） -->
+          <div class="scenario-char-category-section">
+            <div class="scenario-category-header">
+              <span class="category-icon">🏰</span>
+              <span class="category-title">王宮の頂点グループ（君主・王族の4名）</span>
+            </div>
+            <div class="scenario-char-cards-grid" id="category-grid-royals"></div>
+          </div>
+
+          <!-- ④ 歴史の英傑（神話・覇王） -->
+          <div class="scenario-char-category-section is-hidden" id="scenario-category-heroes-section">
+            <div class="scenario-category-header">
+              <span class="category-icon">⚡</span>
+              <span class="category-title">歴史の英傑（神話・覇王）</span>
+            </div>
+            <div class="scenario-char-cards-grid" id="category-grid-heroes"></div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-modal-close" id="btn-scenario-chars-close">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- シナリオモーダル④：シナリオモード ルール解説 -->
+    <div class="modal-overlay" id="modal-scenario-rules">
+      <div class="modal-content modal-wide">
+        <div class="modal-header">
+          <div class="modal-title">📖 シナリオモード ルール解説</div>
+          <button class="modal-close" id="modal-scenario-rules-close-x">✕</button>
+        </div>
+        
+        <div class="modal-body scenario-rules-modal-body">
+          <div class="rule-item">
+            <div class="rule-item-title">👑 シナリオモードの目的と進行手順</div>
+            <div>
+              あなたの分身となる勝負師（少年・少女・歴戦の男・麗人・幼姫・科学者）と規定試合数を選び、宮廷の予選トーナメントから始まり、王族、そして時空を超えて顕現した歴史の英雄たちを打ち倒して真の【大富豪王】を目指すストーリーモードです。
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-item-title">⚔️ 各ステージの制覇条件 ＆ 判定ルール</div>
+            <div>
+              各関門（ステージ）の規定試合数をすべて戦い抜いた時点で、<strong>【最低1回以上の大富豪獲得（1勝以上）】を達成した上で</strong>、4名の参加者の中で<strong>「大富豪率（大富豪獲得回数）が第1位」または「平均順位が第1位」</strong>のいずれかを満たしていれば関門突破（CHAMPION）となります（※一度も大富豪を取れずに平均順位だけで通過することはできません）。
+            </div>
+            <ul class="scenario-rule-list" id="scenario-rules-dynamic-stages" style="margin-top: 6px;"></ul>
+          </div>
+
+          <div class="rule-item rule-item-highlight">
+            <div class="rule-item-title">🚫 AI代行機能の完全禁止について</div>
+            <div>
+              シナリオモードは、あなた自身の勝負勘と知力のみで王宮の頂点を目指す真剣勝負モードです。そのため、<strong>対局中の「AI代行機能」は使用できません</strong>（自力操作のみで進行します）。速度も常に標準テンポ（1.0x）で統一されます。
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-item-title">💾 セーブと中断に関する重要ルール</div>
+            <div>
+              ・<strong>関門クリア時の自動保存</strong>：関門を突破した時点で、ステージの進捗状況（クリア実績や英傑の解放状態）は自動的に完全保存されます。解放されたキャラクターは練習・観戦モードでも永久に使用可能となります。<br>
+              ・<strong>対局中の中断について</strong>：複数試合勝負の途中（例：5試合勝負の3試合目など）や対局の途中でブラウザを閉じたり中断した場合は、その関門の「第1試合からやり直し」となります（途中の対戦履歴は自動リセットされ、公平な状態で最初から再挑戦できます）。
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-item-title">🃏 基本の大富豪ルール ＆ 特殊役</div>
+            <ul class="scenario-rule-list">
+              <li><strong>カードの強弱:</strong> 3 &lt; 4 &lt; 5 ... &lt; K &lt; A &lt; 2 &lt; ジョーカー（平時）</li>
+              <li><strong>都落ち:</strong> 前大富豪が1位になれなかった瞬間に即4位転落となります。</li>
+              <li><strong>禁止あがり:</strong> 通常時（11バック含む）は「2・8・JOKER」、革命時は「3・8・JOKER」を含む手でのあがりが反則負け（最下位確定）となります（スペードの3は他の3と同等に扱われます）。</li>
+              <li><strong>革命 (4枚出し):</strong> 4枚以上の同じランクを出すと発生。カードの強弱が完全に逆転（2 &lt; ... &lt; 3）します。再度革命を起こすと元に戻ります（革命返し）。</li>
+              <li><strong>8切り:</strong> 「8」を含むカードを出すと、その瞬間に場が流れ、自分の親番から再開できます。</li>
+              <li><strong>11バック:</strong> 「J (11)」を出すと、そのターン中のみ強弱が一時的に逆転します（あがり判定は通常時と同じ「2・8・JOKER」が禁止です）。</li>
+              <li><strong>スペード3返し:</strong> ジョーカー単騎に対し、「♠3」単騎でのみ打ち破ることができます。</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-modal-close" id="btn-scenario-rules-close">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 対局リプレイ ＆ 勝敗因分析モーダル -->
+    <div class="modal-overlay" id="replay-modal">
+      <div class="modal-content modal-extra-wide replay-modal-content">
+        <div class="modal-header replay-header">
+          <div class="modal-title" id="replay-modal-title">📜 対局リプレイ ＆ 勝敗因分析（振り返り）</div>
+          <button class="modal-close" id="modal-replay-close-x">&times;</button>
+        </div>
+
+        <div class="modal-body replay-modal-body">
+          <div class="replay-game-selector-bar">
+            <div class="replay-game-nav-col">
+              <span class="replay-game-label">⚔️ 対象試合:</span>
+              <button class="btn-replay-nav-game" id="btn-replay-prev-game">◀ 前の試合</button>
+              <select class="replay-game-select" id="replay-game-select"></select>
+              <button class="btn-replay-nav-game" id="btn-replay-next-game">次の試合 ▶</button>
+            </div>
+            <div class="replay-game-meta-badge" id="replay-game-meta-badge">
+              <span class="meta-mode" id="replay-meta-mode">練習モード</span>
+              <span class="meta-winner" id="replay-meta-winner">大富豪: ---</span>
+            </div>
+          </div>
+
+          <div class="replay-status-bar">
+            <div class="replay-turn-indicator">
+              <span class="replay-turn-badge" id="replay-turn-badge">第 1 手</span>
+              <span class="replay-actor-name" id="replay-actor-name">プレイヤー</span>
+              <span class="replay-action-desc" id="replay-action-desc">打牌</span>
+            </div>
+            <div class="replay-branch-indicator is-hidden" id="replay-branch-indicator">
+              <span class="branch-warning-badge">⚠️ 勝負の分岐点（悪手検知）</span>
+            </div>
+          </div>
+
+          <div class="replay-stage-board" id="replay-stage-board">
+            <div class="replay-seat replay-seat-top" id="replay-seat-top">
+              <div class="replay-seat-header">
+                <span class="replay-seat-name" id="replay-name-top">対面</span>
+                <span class="replay-seat-count" id="replay-count-top">残り -枚</span>
+              </div>
+              <div class="replay-seat-cards-row" id="replay-hand-top"></div>
+            </div>
+
+            <div class="replay-field-box">
+              <div class="replay-field-top-row">
+                <span class="replay-field-label">現在の場</span>
+                <span class="replay-field-env-badge" id="replay-field-env">⚜️ 平時</span>
+              </div>
+              <div class="replay-field-cards" id="replay-field-cards"></div>
+              <div class="replay-action-plate" id="replay-action-plate">
+                <span class="replay-action-actor" id="replay-action-actor">---</span>
+                <span class="replay-action-cards" id="replay-action-cards">---</span>
+              </div>
+            </div>
+
+            <div class="replay-seat replay-seat-left" id="replay-seat-left">
+              <div class="replay-seat-header">
+                <span class="replay-seat-name" id="replay-name-left">左席</span>
+                <span class="replay-seat-count" id="replay-count-left">残り -枚</span>
+              </div>
+              <div class="replay-seat-cards-row" id="replay-hand-left"></div>
+            </div>
+
+            <div class="replay-seat replay-seat-right" id="replay-seat-right">
+              <div class="replay-seat-header">
+                <span class="replay-seat-name" id="replay-name-right">右席</span>
+                <span class="replay-seat-count" id="replay-count-right">残り -枚</span>
+              </div>
+              <div class="replay-seat-cards-row" id="replay-hand-right"></div>
+            </div>
+
+            <div class="replay-seat replay-seat-bottom" id="replay-seat-bottom">
+              <div class="replay-seat-header">
+                <span class="replay-seat-name" id="replay-name-bottom">手番プレイヤー</span>
+                <span class="replay-seat-count" id="replay-count-bottom">残り -枚</span>
+              </div>
+              <div class="replay-hand-cards" id="replay-hand-cards"></div>
+            </div>
+          </div>
+
+          <div class="replay-advisor-plate" id="replay-advisor-plate">
+            <div class="advisor-plate-header">
+              <span class="advisor-icon">🏛️</span>
+              <span class="advisor-title">宮廷大占勝師の戦局鑑定 ＆ 勝敗因分析</span>
+              <span class="advisor-eval-rate" id="replay-eval-rate">勝率期待値: --%</span>
+            </div>
+            <div class="advisor-plate-body" id="replay-advisor-text">
+              各手番をコマ送り再生して、どの局面が勝負の分かれ目だったかを検証します。
+            </div>
+          </div>
+
+          <div class="replay-controller-bar" id="replay-controller-bar">
+            <div class="replay-slider-wrap">
+              <input type="range" class="replay-slider" id="replay-seek-slider" min="1" max="1" value="1">
+            </div>
+            <div class="replay-btn-row">
+              <button class="btn btn-sub btn-replay-ctrl" id="btn-replay-first" title="最初へ">⏮ 最初へ</button>
+              <button class="btn btn-sub btn-replay-ctrl" id="btn-replay-prev" title="1手戻る">◀ 1手戻る</button>
+              <button class="btn btn-gold btn-replay-ctrl btn-replay-play" id="btn-replay-play">▶ 再生</button>
+              <button class="btn btn-sub btn-replay-ctrl" id="btn-replay-next" title="1手進む">1手進む ▶</button>
+              <button class="btn btn-sub btn-replay-ctrl" id="btn-replay-last" title="最後へ">最後へ ⏭</button>
+              <button class="btn btn-sub btn-replay-ctrl" id="btn-replay-branch" title="分岐点へジャンプ">
+                🎯 好手・反省手へ
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-modal-close" id="modal-replay-close-btn">リプレイを閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ゲーム盤面 -->
+    <div id="game-board">
+      <div class="player-foul-alert is-hidden" id="player-foul-alert">⚠️ 残手札が禁止カードのみになります</div>
+
+      <!-- CPU 2 (対面・上部) -->
+      <div class="player-box" id="cpu2">
+        <div class="cpu2-layout-plate">
+          <img class="char-portrait portrait-cpu-top" id="cpu2-portrait" src="fugo-絵柄/king.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" alt="">
+          <div class="cpu2-info-col">
+            <div class="turn-badge-container">
+              <span class="ai-brain-dot" id="cpu2-brain-dot" title="AI推論中"></span>
+              <div class="turn-badge" id="cpu2-badge">THINKING</div>
+            </div>
+            <div class="name-rank-stack">
+              <div class="char-badge-container">
+                <div class="char-badge char-badge-prominent" id="cpu2-char-title">---</div>
+              </div>
+              <div class="rank-badge" id="cpu2-rank"></div>
+            </div>
+            <div class="char-stats-row">
+              <span class="card-count-badge" id="cpu2-card-count">残り -枚</span>
+              <span class="pass-count-badge"><span id="cpu2-pass-label">パス: </span><span id="cpu2-pass">0</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="cpu-card-stack fixed-cpu2-stack" id="cpu2-stack"></div>
+      </div>
+
+      <!-- CPU 1 (左) -->
+      <div class="player-box fixed-cpu-box" id="cpu1">
+        <div class="cpu-side-upper-anchor">
+          <div class="turn-badge-container">
+            <span class="ai-brain-dot" id="cpu1-brain-dot" title="AI推論中"></span>
+            <div class="turn-badge" id="cpu1-badge">THINKING</div>
+          </div>
+          <div class="char-row fixed-char-row">
+            <img class="char-portrait fixed-cpu-portrait portrait-cpu-left" id="cpu1-portrait" src="fugo-絵柄/duke.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" alt="">
+            <div class="name-rank-stack">
+              <div class="char-badge-container">
+                <div class="char-badge char-badge-prominent" id="cpu1-char-title">---</div>
+              </div>
+              <div class="rank-badge" id="cpu1-rank"></div>
+            </div>
+            <div class="char-stats-row">
+              <span class="card-count-badge" id="cpu1-card-count">残り -枚</span>
+              <span class="pass-count-badge"><span id="cpu1-pass-label">パス: </span><span id="cpu1-pass">0</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="cpu-card-stack fixed-cpu-side-stack" id="cpu1-stack"></div>
+      </div>
+
+      <!-- 中央：場（宮廷の祭壇） -->
+      <div id="field-area">
+        <div class="field-altar">
+          <div id="status-area">
+            <div id="normal-status" class="status-badge status-normal">⚜️ 平時 ⚜️</div>
+            <div id="revolution-status" class="status-badge">👑 革命中 ⚔️</div>
+            <div id="eleven-back-status" class="status-badge">⚡ 11 Back! ⚡</div>
+          </div>
+
+          <div class="field-container" id="field-container-el">
+            <div id="field-cards"></div>
+            <div class="field-empty-placeholder" id="field-empty-placeholder">(場にカードがありません)</div>
+          </div>
+
+          <div class="field-combo-container">
+            <div class="field-combo-badge is-hidden" id="field-combo-badge"></div>
+          </div>
+
+          <div class="field-strength-guide" id="field-strength-guide">
+            <span class="guide-label" id="field-strength-label">カードの強さ</span>
+            <span class="guide-order" id="field-strength-order">3 &lt; 4 &lt; 5 ... &lt; 2 &lt; 🃏</span>
+          </div>
+
+          <div id="message-text">💬 ゲーム開始！あなたのターンです。</div>
+        </div>
+      </div>
+
+      <!-- CPU 3 (右) -->
+      <div class="player-box fixed-cpu-box" id="cpu3">
+        <div class="cpu-side-upper-anchor">
+          <div class="turn-badge-container">
+            <span class="ai-brain-dot" id="cpu3-brain-dot" title="AI推論中"></span>
+            <div class="turn-badge" id="cpu3-badge">THINKING</div>
+          </div>
+          <div class="char-row fixed-char-row">
+            <img class="char-portrait fixed-cpu-portrait portrait-cpu-right" id="cpu3-portrait" src="fugo-絵柄/marquis.png" onerror="this.onerror=null; this.src='fugo-絵柄/king.png';" alt="">
+            <div class="name-rank-stack">
+              <div class="char-badge-container">
+                <div class="char-badge char-badge-prominent" id="cpu3-char-title">---</div>
+              </div>
+              <div class="rank-badge" id="cpu3-rank"></div>
+            </div>
+            <div class="char-stats-row">
+              <span class="card-count-badge" id="cpu3-card-count">残り -枚</span>
+              <span class="pass-count-badge"><span id="cpu3-pass-label">パス: </span><span id="cpu3-pass">0</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="cpu-card-stack fixed-cpu-side-stack" id="cpu3-stack"></div>
+      </div>
+
+      <!-- プレイヤー (自分 / 席0) -->
+      <div class="player-box" id="player-area">
+        <div class="player-layout-plate fixed-player-anchor">
+          <img class="char-portrait" id="player-portrait" src="fugo-絵柄/boy.png" onerror="this.onerror=null;" alt="">
+          
+          <div class="player-info-col fixed-player-info">
+            <div class="turn-badge-container turn-badge-container-large">
+              <span class="ai-brain-dot" id="player-brain-dot" title="AI推論中"></span>
+              <div class="your-turn-badge" id="player-badge">あなたの順番です</div>
+            </div>
+            <div class="name-rank-stack">
+              <div class="char-badge-container">
+                <div class="char-badge char-badge-prominent" id="player-char-title">---</div>
+              </div>
+              <div class="rank-badge" id="player-rank"></div>
+            </div>
+            <div class="char-stats-row player-stats-align">
+              <span class="card-count-badge" id="player-card-count">残り -枚</span>
+              <span class="pass-count-badge"><span id="player-pass-label">パス: </span><span id="player-pass">0</span></span>
+            </div>
+            <div class="player-auto-save-slot">
+              <span class="auto-save-badge player-auto-save" id="auto-save-badge">● Auto Saved</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="player-hand"></div>
+      </div>
+    </div>
+
+    <!-- 一番下全体を囲む金枠宮廷コンソール -->
+    <div class="bottom-console-frame">
+      <div id="bottom-bar">
+        <div class="action-group main-actions">
+          <button class="btn btn-play-main" id="play-btn">
+            <span class="btn-icon" id="play-btn-icon">👆</span>
+            <span class="btn-text" id="play-btn-text">カードを選択</span>
+          </button>
+          <button class="btn btn-pass-sub" id="pass-btn">
+            <span class="btn-icon" id="pass-btn-icon">▶▶</span>
+            <span class="btn-text" id="pass-btn-text">パス</span>
+          </button>
+          <button class="btn btn-gold btn-exchange-main is-hidden" id="go-exchange-btn">カード交換へ</button>
+          <button class="btn btn-gold btn-exchange-main is-hidden" id="exchange-btn">交換決定</button>
+        </div>
+
+        <div class="action-group sub-actions">
+          <div class="auto-play-wrapper">
+            <button class="btn btn-sub" id="auto-play-btn">🤖 代行: OFF</button>
+            <div class="speed-controls is-hidden" id="speed-controls">
+              <button class="btn-speed active" data-speed="1">1x</button>
+              <button class="btn-speed" data-speed="2">2x</button>
+              <button class="btn-speed" data-speed="3">3x</button>
+            </div>
+          </div>
+          <button class="btn btn-sub" id="stats-btn" title="戦績・ランキング・練習試合">📊 戦績・対戦記録</button>
+          <button class="btn btn-sub" id="debug-log-btn" title="デバッグログ">📜 ログ</button>
+          <button class="btn btn-sub btn-menu" id="menu-btn" title="スタート設定画面へ戻る">🚪 タイトル</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 最下部フッター -->
+    <div id="app-footer-bar">
+      <span class="footer-brand">👑 ROYAL CARD GAME</span>
+      <span id="version-badge" title="クリックで更新履歴を表示"></span>
+    </div>
+
+  </div>
+
+  <!-- 機能モジュール分割スクリプト（依存順位完全保証） -->
+  <script src="config.js"></script>
+  <script src="audio.js"></script>
+  <script src="rules.js"></script>
+  <script src="ai.js"></script>
+  <script src="scenario.js"></script>
+  <script src="opening.js"></script>
+  <script src="replay.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
