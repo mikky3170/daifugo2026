@@ -1933,7 +1933,7 @@ async function cpuPlayTurn(cpu) {
 
 /* ====================================================================
  * ROYAL DAIFUGO - main.js 【後半 / 全2回】
- * [Version: v4.1.9 - 画面比率完全自動収容・進行連動保証・UI同期版]
+ * [画面比率完全自動収容・進行連動保証・UI同期・全データバックアップ搭載版]
  * ※「7. DOM描画・手札アニメーション・UI同期」からファイル末尾まで完全出力。
  * ==================================================================== */
 
@@ -3249,174 +3249,187 @@ function renderRankingModalContent() {
   const body = document.getElementById('stats-body');
   if (!body) return;
 
-  updateResetButtonUI();
+  try {
+    updateResetButtonUI();
 
-  if (currentStatsTab === 'my') {
-    const stats = GameStorage.loadPlayerStats();
-    const total = stats.totalGames;
-    const avg = total > 0 ? (stats.totalRankSum / total).toFixed(2) : '-';
-    const pct = count => (total > 0 ? Math.round((count / total) * 100) : 0);
-    const maxStreak = stats.maxStreak || 0;
-    const currentStreak = stats.currentStreak || 0;
+    if (currentStatsTab === 'my') {
+      const stats = GameStorage.loadPlayerStats();
+      const total = stats.totalGames || 0;
+      const avg = total > 0 ? (stats.totalRankSum / total).toFixed(2) : '-';
+      const pct = count => (total > 0 ? Math.round(((count || 0) / total) * 100) : 0);
+      const maxStreak = stats.maxStreak || 0;
+      const currentStreak = stats.currentStreak || 0;
 
-    let nemesis = '記録なし';
-    let nemesisReason = 'まだ十分な対戦データがありません。';
-    let maxBeat = 0;
-    let nemesisTotal = 0;
+      let nemesis = '記録なし';
+      let nemesisReason = 'まだ十分な対戦データがありません。';
+      let maxBeat = 0;
+      let nemesisTotal = 0;
 
-    for (let c in stats.cpuStats) {
-      if (stats.cpuStats[c].beatMe > maxBeat) {
-        maxBeat = stats.cpuStats[c].beatMe;
-        nemesisTotal = stats.cpuStats[c].games;
-        const charObj = CHARACTER_DEFS[c];
-        nemesis = charObj ? `${charObj.icon} ${charObj.fullName || charObj.name}` : c;
-        const beatPct = nemesisTotal > 0 ? Math.round((maxBeat / nemesisTotal) * 100) : 0;
-        nemesisReason = `同席対戦${nemesisTotal}戦中、あなたより上位でゴールした回数が最多の${maxBeat}回（被上位率 ${beatPct}%）。`;
+      if (stats.cpuStats) {
+        for (let c in stats.cpuStats) {
+          if (stats.cpuStats[c] && stats.cpuStats[c].beatMe > maxBeat) {
+            maxBeat = stats.cpuStats[c].beatMe;
+            nemesisTotal = stats.cpuStats[c].games || 0;
+            const charObj = CHARACTER_DEFS[c];
+            nemesis = charObj ? `${charObj.icon} ${charObj.fullName || charObj.name}` : c;
+            const beatPct = nemesisTotal > 0 ? Math.round((maxBeat / nemesisTotal) * 100) : 0;
+            nemesisReason = `同席対戦${nemesisTotal}戦中、あなたより上位でゴールした回数が最多の${maxBeat}回（被上位率 ${beatPct}%）。`;
+          }
+        }
       }
-    }
 
-    body.innerHTML = `
-      <div style="margin-bottom: 8px; font-size: 11.5px; color: #b0bec5; line-height: 1.45;">
-        👤 あなたの個人戦績（手動対戦・全対局累計記録）<br>
-        <span style="font-size:10px; color:#8c9ba5;">※あなたが手動でカードを選んで戦った全対戦の実績です（自動代行を使用した試合は混入されず純粋な腕前が記録されます）。</span>
-      </div>
-
-      <div class="stats-category-card">
-        <div class="stats-category-title">📊 プレイヤー通算戦績（手動対戦・全記録）</div>
-        <div class="stats-grid">
-          <div>総対局数: <strong style="color:#fff3a8">${total}</strong> 試合</div>
-          <div>平均順位: <strong style="color:#fff3a8">${avg}</strong> 位</div>
-          <div>大富豪: ${stats.rankCounts['大富豪']}回 (${pct(stats.rankCounts['大富豪'])}%)</div>
-          <div>富豪: ${stats.rankCounts['富豪']}回 (${pct(stats.rankCounts['富豪'])}%)</div>
-          <div>貧民: ${stats.rankCounts['貧民']}回 (${pct(stats.rankCounts['貧民'])}%)</div>
-          <div>大貧民: ${stats.rankCounts['大貧民']}回 (${pct(stats.rankCounts['大貧民'])}%)</div>
+      body.innerHTML = `
+        <div style="margin-bottom: 8px; font-size: 11.5px; color: #b0bec5; line-height: 1.45;">
+          👤 あなたの個人戦績（手動対戦・全対局累計記録）<br>
+          <span style="font-size:10px; color:#8c9ba5;">※あなたが手動でカードを選んで戦った全対戦の実績です（自動代行を使用した試合は混入されず純粋な腕前が記録されます）。</span>
         </div>
-      </div>
 
-      <div class="stats-category-card">
-        <div class="stats-category-title">🔥 大富豪 連続防衛記録 ＆ 役職移動</div>
-        <div class="stats-grid">
-          <div>大富豪 最高連続防衛: <strong style="color:#d4af37;">${maxStreak}</strong> 連続</div>
-          <div>大富豪 現在の連続防衛: <strong style="color:#fff3a8;">${currentStreak}</strong> 連続</div>
-          <div>総上納: <strong style="color:#ff6b6b">${stats.givenCards}</strong> 枚</div>
-          <div>総搾取: <strong style="color:#4caf50">${stats.takenCards}</strong> 枚</div>
-          <div style="grid-column: span 2;">下克上成功 (大貧民→大富豪): <strong style="color:#d4af37">${stats.gekokujo}</strong> 回</div>
+        <div class="stats-category-card">
+          <div class="stats-category-title">📊 プレイヤー通算戦績（手動対戦・全記録）</div>
+          <div class="stats-grid">
+            <div>総対局数: <strong style="color:#fff3a8">${total}</strong> 試合</div>
+            <div>平均順位: <strong style="color:#fff3a8">${avg}</strong> 位</div>
+            <div>大富豪: ${(stats.rankCounts && stats.rankCounts['大富豪']) || 0}回 (${pct((stats.rankCounts && stats.rankCounts['大富豪']) || 0)}%)</div>
+            <div>富豪: ${(stats.rankCounts && stats.rankCounts['富豪']) || 0}回 (${pct((stats.rankCounts && stats.rankCounts['富豪']) || 0)}%)</div>
+            <div>貧民: ${(stats.rankCounts && stats.rankCounts['貧民']) || 0}回 (${pct((stats.rankCounts && stats.rankCounts['貧民']) || 0)}%)</div>
+            <div>大貧民: ${(stats.rankCounts && stats.rankCounts['大貧民']) || 0}回 (${pct((stats.rankCounts && stats.rankCounts['大貧民']) || 0)}%)</div>
+          </div>
         </div>
-      </div>
 
-      <div class="stats-category-card">
-        <div class="stats-category-title">⚔️ あなたの天敵AIとその根拠</div>
-        <div style="margin-bottom: 4px; font-size: 12px;">最も敗北を喫した相手: <strong style="color:#ff6b6b; font-size: 13.5px;">${nemesis}</strong></div>
-        <div style="font-size: 11px; color: #b0bec5; line-height: 1.4;">根拠: ${nemesisReason}</div>
-      </div>
-    `;
+        <div class="stats-category-card">
+          <div class="stats-category-title">🔥 大富豪 連続防衛記録 ＆ 役職移動</div>
+          <div class="stats-grid">
+            <div>大富豪 最高連続防衛: <strong style="color:#d4af37;">${maxStreak}</strong> 連続</div>
+            <div>大富豪 現在の連続防衛: <strong style="color:#fff3a8;">${currentStreak}</strong> 連続</div>
+            <div>総上納: <strong style="color:#ff6b6b">${stats.givenCards || 0}</strong> 枚</div>
+            <div>総搾取: <strong style="color:#4caf50">${stats.takenCards || 0}</strong> 枚</div>
+            <div style="grid-column: span 2;">下克上成功 (大貧民→大富豪): <strong style="color:#d4af37">${stats.gekokujo || 0}</strong> 回</div>
+          </div>
+        </div>
 
-  } else if (currentStatsTab === 'all') {
-    const all = GameStorage.loadAllCharStats();
-    const pStats = GameStorage.loadPlayerStats();
-    const unlocked = GameStorage.loadUnlockedChars();
+        <div class="stats-category-card">
+          <div class="stats-category-title">⚔️ あなたの天敵AIとその根拠</div>
+          <div style="margin-bottom: 4px; font-size: 12px;">最も敗北を喫した相手: <strong style="color:#ff6b6b; font-size: 13.5px;">${nemesis}</strong></div>
+          <div style="font-size: 11px; color: #b0bec5; line-height: 1.4;">根拠: ${nemesisReason}</div>
+        </div>
+      `;
 
-    const list = StartSetupManager.getAllCharListOrder()
-      .filter(id => unlocked.includes(id))
-      .map(id => {
-        const def = CHARACTER_DEFS[id];
-        const st = all[id] || { games: 0, df: 0, f: 0, h: 0, dh: 0, rankSum: 0 };
-        const winRate = st.games > 0 ? ((st.df / st.games) * 100).toFixed(1) : '0.0';
-        const avgRank = st.games > 0 ? (st.rankSum / st.games).toFixed(2) : '-';
-        return {
-          id: def.id,
-          name: def.fullName || def.name,
-          icon: def.icon,
-          isPlayer: false,
-          games: st.games,
-          df: st.df, f: st.f, h: st.h, dh: st.dh,
-          avgRank: avgRank,
-          avgRankVal: st.games > 0 ? (st.rankSum / st.games) : 99,
-          winRate: parseFloat(winRate)
-        };
+    } else if (currentStatsTab === 'all') {
+      const all = GameStorage.loadAllCharStats() || {};
+      const pStats = GameStorage.loadPlayerStats() || {};
+      const unlocked = GameStorage.loadUnlockedChars() || [];
+
+      const list = StartSetupManager.getAllCharListOrder()
+        .filter(id => unlocked.includes(id))
+        .map(id => {
+          const def = CHARACTER_DEFS[id];
+          const st = all[id] || { games: 0, df: 0, f: 0, h: 0, dh: 0, rankSum: 0 };
+          const winRate = st.games > 0 ? ((st.df / st.games) * 100).toFixed(1) : '0.0';
+          const avgRank = st.games > 0 ? (st.rankSum / st.games).toFixed(2) : '-';
+          return {
+            id: def ? def.id : id,
+            name: def ? (def.fullName || def.name) : id,
+            icon: def ? def.icon : '👤',
+            isPlayer: false,
+            games: st.games || 0,
+            df: st.df || 0, f: st.f || 0, h: st.h || 0, dh: st.dh || 0,
+            avgRank: avgRank,
+            avgRankVal: st.games > 0 ? (st.rankSum / st.games) : 99,
+            winRate: parseFloat(winRate) || 0.0
+          };
+        });
+
+      const pTotal = pStats.totalGames || 0;
+      const pDf = (pStats.rankCounts && pStats.rankCounts['大富豪']) || 0;
+      const pWinRate = pTotal > 0 ? ((pDf / pTotal) * 100).toFixed(1) : '0.0';
+      list.push({
+        id: 'PLAYER',
+        name: getPlayerDisplayName('player'),
+        icon: '👤',
+        isPlayer: true,
+        games: pTotal,
+        df: pDf,
+        f: (pStats.rankCounts && pStats.rankCounts['富豪']) || 0,
+        h: (pStats.rankCounts && pStats.rankCounts['貧民']) || 0,
+        dh: (pStats.rankCounts && pStats.rankCounts['大貧民']) || 0,
+        avgRank: pTotal > 0 ? (pStats.totalRankSum / pTotal).toFixed(2) : '-',
+        avgRankVal: pTotal > 0 ? (pStats.totalRankSum / pTotal) : 99,
+        winRate: parseFloat(pWinRate) || 0.0
       });
 
-    const pWinRate = pStats.totalGames > 0 ? ((pStats.rankCounts['大富豪'] / pStats.totalGames) * 100).toFixed(1) : '0.0';
-    list.push({
-      id: 'PLAYER',
-      name: getPlayerDisplayName('player'),
-      icon: '👤',
-      isPlayer: true,
-      games: pStats.totalGames,
-      df: pStats.rankCounts['大富豪'],
-      f: pStats.rankCounts['富豪'],
-      h: pStats.rankCounts['貧民'],
-      dh: pStats.rankCounts['大貧民'],
-      avgRank: pStats.totalGames > 0 ? (pStats.totalRankSum / pStats.totalGames).toFixed(2) : '-',
-      avgRankVal: pStats.totalGames > 0 ? (pStats.totalRankSum / pStats.totalGames) : 99,
-      winRate: parseFloat(pWinRate)
-    });
+      list.sort((a, b) => {
+        if (a.avgRankVal !== b.avgRankVal) return a.avgRankVal - b.avgRankVal;
+        if (b.winRate !== a.winRate) return b.winRate - a.winRate;
+        return b.games - a.games;
+      });
 
-    list.sort((a, b) => {
-      if (a.avgRankVal !== b.avgRankVal) return a.avgRankVal - b.avgRankVal;
-      if (b.winRate !== a.winRate) return b.winRate - a.winRate;
-      return b.games - a.games;
-    });
-
-    let html = `
-      <div style="margin-bottom: 8px; font-size: 11.5px; color: #b0bec5; line-height: 1.45;">
-        宮廷総合格付け（解放済みキャラクター・平均順位 順）<br>
-        <span style="font-size:10px; color:#8c9ba5;">※AIは全対戦、あなたは手動対戦の実績が集計・蓄積されます（横スクロールで全項目閲覧可能）。</span>
-      </div>
-      <div class="ranking-table-container">
-        <table class="ranking-table">
-          <thead>
-            <tr>
-              <th style="width: 28px; text-align: center;">順位</th>
-              <th>参加者</th>
-              <th style="text-align: right;">平均順位</th>
-              <th style="text-align: right;">大富豪率</th>
-              <th style="text-align: center; white-space: nowrap !important; min-width: 102px;">大 / 富 / 貧 / 大貧</th>
-              <th style="text-align: right; white-space: nowrap !important;">試合数</th>
-            </tr>
-          </thead>
-          <tbody>
-    `;
-
-    list.forEach((c, idx) => {
-      const rankBadge = idx < 3 ? `<span class="rank-num-badge rank-num-${idx + 1}">${idx + 1}</span>` : `${idx + 1}`;
-      const rowClass = c.isPlayer ? ' class="ranking-row-player"' : '';
-      const avatarEl = c.isPlayer
-        ? `<div style="width: 22px; height: 33px; border-radius: 3px; border: 1px solid rgba(212,175,55,0.8); background: #1a2332; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;">👤</div>`
-        : `<img src="${CHAR_IMAGES[c.id] || 'fugo-絵柄/king.png'}" onerror="this.onerror=null; this.src='${c.id.toLowerCase()}.png';" style="width: 22px; height: 33px; border-radius: 3px; border: 1px solid rgba(212,175,55,0.4); flex-shrink: 0; object-fit: cover;" alt="">`;
-      const foulSuffix = (typeof foulPlayers !== 'undefined' && foulPlayers[c.isPlayer ? 'player' : PLAYERS.find(pl => assignedCharacters[pl]?.id === item.id)]) ? ` <span class="foul-badge">(${foulPlayers[c.isPlayer ? 'player' : PLAYERS.find(pl => assignedCharacters[pl]?.id === item.id)]})</span>` : '';
-
-      html += `
-        <tr${rowClass}>
-          <td style="text-align: center;">${rankBadge}</td>
-          <td>
-            <div style="display: flex; align-items: center; gap: 6px;">
-              ${avatarEl}
-              <span style="font-weight: bold; color: ${c.isPlayer ? '#fff3a8' : '#e0e6ed'}; font-size: 12px;">${c.name}</span>
-            </div>
-          </td>
-          <td style="text-align: right; color: #ffd700; font-weight: 800;">${c.avgRank}位</td>
-          <td style="text-align: right; color: #fff3a8; font-weight: 600;">${c.winRate}%</td>
-          <td style="text-align: center; white-space: nowrap !important;">
-            ${renderRankCountBadges(c.df, c.f, c.h, c.dh)}${foulSuffix}
-          </td>
-          <td style="text-align: right; color: #b0bec5; white-space: nowrap !important;">${c.games}戦</td>
-        </tr>
+      let html = `
+        <div style="margin-bottom: 8px; font-size: 11.5px; color: #b0bec5; line-height: 1.45;">
+          👑 宮廷総合格付け（解放済みキャラクター・平均順位 順）<br>
+          <span style="font-size:10px; color:#8c9ba5;">※AIは全対戦、あなたは手動対戦の実績が集計・蓄積されます（横スクロールで全項目閲覧可能）。</span>
+        </div>
+        <div class="ranking-table-container">
+          <table class="ranking-table">
+            <thead>
+              <tr>
+                <th style="width: 28px; text-align: center;">順位</th>
+                <th>参加者</th>
+                <th style="text-align: right;">平均順位</th>
+                <th style="text-align: right;">大富豪率</th>
+                <th style="text-align: center; white-space: nowrap !important; min-width: 102px;">大 / 富 / 貧 / 大貧</th>
+                <th style="text-align: right; white-space: nowrap !important;">試合数</th>
+              </tr>
+            </thead>
+            <tbody>
       `;
-    });
 
-    html += `</tbody></table></div>`;
-    html += `
-      <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(212,175,55,0.25); display: flex; justify-content: flex-end;">
-        <button class="btn btn-sub" id="btn-view-observe-log" style="padding: 6px 14px; font-size: 11.5px; width: auto; color: #ffd700; border-color: #ffd700;">
-          <span>🔍 直近の対戦・観戦ステップログを閲覧</span>
-        </button>
+      list.forEach((c, idx) => {
+        const rankBadge = idx < 3 ? `<span class="rank-num-badge rank-num-${idx + 1}">${idx + 1}</span>` : `${idx + 1}`;
+        const rowClass = c.isPlayer ? ' class="ranking-row-player"' : '';
+        const avatarEl = c.isPlayer
+          ? `<div style="width: 22px; height: 33px; border-radius: 3px; border: 1px solid rgba(212,175,55,0.8); background: #1a2332; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0;">👤</div>`
+          : `<img src="${CHAR_IMAGES[c.id] || 'fugo-絵柄/king.png'}" onerror="this.onerror=null; this.src='${c.id.toLowerCase()}.png';" style="width: 22px; height: 33px; border-radius: 3px; border: 1px solid rgba(212,175,55,0.4); flex-shrink: 0; object-fit: cover;" alt="">`;
+
+        html += `
+          <tr${rowClass}>
+            <td style="text-align: center;">${rankBadge}</td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                ${avatarEl}
+                <span style="font-weight: bold; color: ${c.isPlayer ? '#fff3a8' : '#e0e6ed'}; font-size: 12px;">${c.name}</span>
+              </div>
+            </td>
+            <td style="text-align: right; color: #ffd700; font-weight: 800;">${c.avgRank}位</td>
+            <td style="text-align: right; color: #fff3a8; font-weight: 600;">${c.winRate}%</td>
+            <td style="text-align: center; white-space: nowrap !important;">
+              ${renderRankCountBadges(c.df, c.f, c.h, c.dh)}
+            </td>
+            <td style="text-align: right; color: #b0bec5; white-space: nowrap !important;">${c.games}戦</td>
+          </tr>
+        `;
+      });
+
+      html += `</tbody></table></div>`;
+      html += `
+        <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(212,175,55,0.25); display: flex; justify-content: flex-end;">
+          <button class="btn btn-sub" id="btn-view-observe-log" style="padding: 6px 14px; font-size: 11.5px; width: auto; color: #ffd700; border-color: #ffd700;">
+            <span>🔍 直近の対戦・観戦ステップログを閲覧</span>
+          </button>
+        </div>
+      `;
+
+      body.innerHTML = html;
+      const vBtn = document.getElementById('btn-view-observe-log');
+      if (vBtn && typeof openUnifiedLogViewer === 'function') vBtn.onclick = openUnifiedLogViewer;
+    }
+  } catch (renderErr) {
+    console.error('❌ [RANKING RENDER ERROR] モーダル描画エラー救済:', renderErr);
+    body.innerHTML = `
+      <div style="padding: 16px; text-align: center; color: #ff6b6b;">
+        <div style="font-size: 14px; font-weight: bold; margin-bottom: 6px;">⚠️ 戦績データの表示中にエラーが発生しました</div>
+        <div style="font-size: 11px; color: #94a3b8;">詳細: ${renderErr.message}</div>
       </div>
     `;
-
-    body.innerHTML = html;
-    const vBtn = document.getElementById('btn-view-observe-log');
-    if (vBtn && typeof openUnifiedLogViewer === 'function') vBtn.onclick = openUnifiedLogViewer;
   }
 }
 
@@ -3450,6 +3463,105 @@ function updateResetButtonUI() {
     if (unlockClearBtn) unlockClearBtn.classList.add('is-hidden');
   }
 }
+
+/* ============================================================
+ * 8.5 全データ完全バックアップ＆復元マネージャー (DataBackupManager)
+ * ============================================================ */
+const DataBackupManager = {
+  BACKUP_KEYS: [
+    'royalPlayerPersonalStats_v3',
+    'royalAllCharStats_v3',
+    'royalPermanentUnlockedChars_v1',
+    'royalDaifugoScenario_v2',
+    'royalStatsSchemaVersion'
+  ],
+
+  exportAllData() {
+    soundMgr.playSelect();
+    try {
+      const backupObj = {
+        app: 'ROYAL_DAIFUGO',
+        version: typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'v4.2.0',
+        exportedAt: new Date().toISOString(),
+        timestamp: Date.now(),
+        data: {}
+      };
+
+      this.BACKUP_KEYS.forEach(key => {
+        const val = localStorage.getItem(key);
+        if (val !== null) {
+          try {
+            backupObj.data[key] = JSON.parse(val);
+          } catch (e) {
+            backupObj.data[key] = val;
+          }
+        }
+      });
+
+      const jsonStr = JSON.stringify(backupObj, null, 2);
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const timeTag = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+      const fileName = `royal_daifugo_backup_${timeTag}.json`;
+
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      alert(`💾 全ゲームデータのバックアップを保存しました！\nファイル名: ${fileName}`);
+    } catch (err) {
+      console.error('❌ [EXPORT ERROR]', err);
+      alert('バックアップの保存中にエラーが発生しました: ' + err.message);
+    }
+  },
+
+  importAllData(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const content = e.target.result;
+        const parsed = JSON.parse(content);
+
+        if (!parsed || parsed.app !== 'ROYAL_DAIFUGO' || !parsed.data) {
+          alert('⚠️ 無効なバックアップファイルです。ROYAL DAIFUGOで保存されたJSONファイルを選択してください。');
+          return;
+        }
+
+        const dateStr = parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString() : '不明';
+        const confirmMsg = `以下のバックアップデータを復元しますか？\n\n・保存日時: ${dateStr}\n・バージョン: ${parsed.version || '不明'}\n\n⚠️ 現在の通算戦績、宮廷ランキング、キャラ解放、シナリオ進行度が上書きされます。`;
+        if (!confirm(confirmMsg)) return;
+
+        soundMgr.playWin();
+
+        // 対局中の一時セーブは世代ズレ事故防止のため安全にクリア
+        localStorage.removeItem('royalDaifugoSaveData_v3');
+
+        Object.keys(parsed.data).forEach(key => {
+          const val = parsed.data[key];
+          if (typeof val === 'object' && val !== null) {
+            localStorage.setItem(key, JSON.stringify(val));
+          } else if (typeof val === 'string') {
+            localStorage.setItem(key, val);
+          }
+        });
+
+        alert('✅ データの復元が完了しました！\n最新の状態でアプリを再読み込みします。');
+        location.reload();
+      } catch (err) {
+        console.error('❌ [IMPORT ERROR]', err);
+        alert('ファイルの読み込み中にエラーが発生しました: ' + err.message);
+      }
+    };
+    reader.readAsText(file);
+  }
+};
 
 function openDebugLogModal() {
   soundMgr.playSelect();
@@ -5134,6 +5246,25 @@ function initEvents() {
           renderRankingModalContent();
         }
       }
+    };
+  }
+
+  const btnExportAll = document.getElementById('btn-export-all-data');
+  if (btnExportAll) {
+    btnExportAll.onclick = () => DataBackupManager.exportAllData();
+  }
+
+  const btnImportAll = document.getElementById('btn-import-all-data');
+  const fileImportAll = document.getElementById('file-import-all-data');
+  if (btnImportAll && fileImportAll) {
+    btnImportAll.onclick = () => {
+      soundMgr.playSelect();
+      fileImportAll.value = '';
+      fileImportAll.click();
+    };
+    fileImportAll.onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) DataBackupManager.importAllData(file);
     };
   }
 
