@@ -1,6 +1,6 @@
 /* ====================================================================
  * ROYAL DAIFUGO - opening.js
- * [Version: v4.1.7 - オープニング・プロローグ演出専任モジュール]
+ * [Version: v4.2.0 - オープニング・プロローグ演出専任モジュール]
  * ※ファイル先頭（1行目）から末尾まで完全全文出力
  * ==================================================================== */
 
@@ -192,7 +192,7 @@ const OpeningManager = {
           qEl.textContent = dataArr[center].quote;
           rEl.style.opacity = '1';
           qEl.style.opacity = '1';
-        }, 220);
+        }, 500);
       }
     }
   },
@@ -202,7 +202,7 @@ const OpeningManager = {
     if (actId < 1 || actId > 3) return;
     this.carouselTimer = setInterval(() => {
       this.shiftCarousel(actId);
-    }, 4800);
+    }, 5500);
   },
 
   stopCarousel() {
@@ -260,7 +260,7 @@ const OpeningManager = {
 
   scheduleNext() {
     if (this.autoTimer) clearTimeout(this.autoTimer);
-    let wait = 11000;
+    let wait = 18500;
     if (this.currentStep === 0) wait = 9000;
     else if (this.currentStep === 4) wait = 12000;
     this.autoTimer = setTimeout(() => this.advanceStep(), wait);
