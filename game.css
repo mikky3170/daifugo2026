@@ -3317,7 +3317,7 @@
 }
 
 /* ============================================================
- * 各シーンの黄金比バーティカルレイアウト
+ * 各シーンの黄金比バーティカルレイアウト（時系列ディレイ完全分離版）
  * ============================================================ */
 .opening-scene-view {
   position: absolute;
@@ -3329,8 +3329,10 @@
   padding: clamp(8px, 1.8vh, 18px) clamp(10px, 3.0vw, 24px) !important;
   opacity: 0;
   visibility: hidden;
-  transform: scale(0.96) translateY(10px);
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.985) translateY(0);
+  transition: opacity 0.40s ease-out,
+              transform 0.40s ease-out,
+              visibility 0.40s step-end;
   z-index: 10;
   text-align: center;
   pointer-events: none;
@@ -3341,6 +3343,9 @@
   opacity: 1;
   visibility: visible;
   transform: scale(1) translateY(0);
+  transition: opacity 0.25s cubic-bezier(0.1, 0.9, 0.2, 1) 0.40s,
+              transform 0.25s cubic-bezier(0.1, 0.9, 0.2, 1) 0.40s,
+              visibility 0s linear 0.40s;
   pointer-events: auto;
 }
 
@@ -3476,7 +3481,7 @@
 }
 
 /* ============================================================
- * 全幕完全統合：カルーセル ＆ プラーク規格コンポーネント
+ * 全幕完全統合：カルーセル ＆ プラーク規格コンポーネント（2.5秒超シルキー3D大旋回版）
  * ============================================================ */
 .tag-ribbon {
   font-size: clamp(9.5px, 1.4vw, 11px);
@@ -3540,46 +3545,55 @@
   justify-content: center;
 }
 
-/* 肖像画プラーク枠（全幕・全キャラ統一幾何学コンポーネント） */
+/* 肖像画プラーク枠（幅リフロー撤廃・scale統一・2.5秒超シルキー大旋回仕様） */
 .plaque-box {
   position: absolute;
-  width: clamp(105px, 17vw, 140px);
+  width: clamp(108px, 17.5vw, 142px);
   aspect-ratio: 2 / 3.3;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(180deg, rgba(38, 28, 14, 0.98) 0%, rgba(12, 16, 26, 0.99) 100%);
+  background: linear-gradient(180deg, #261c0e 0%, #0c101a 100%);
   border: 1.8px solid var(--color-gold-primary);
   border-radius: 8px;
   padding: 4px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.95);
-  transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.05s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: transform 2.5s cubic-bezier(0.33, 1, 0.68, 1),
+              opacity 2.5s ease,
+              border-color 0.4s ease,
+              box-shadow 0.4s ease,
+              filter 2.5s ease;
   cursor: pointer;
-  will-change: transform, opacity;
+  will-change: transform, opacity, filter;
   box-sizing: border-box;
   overflow: hidden !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .plaque-box.pos-left {
-  transform: translateX(-125px) translateZ(-45px) rotateY(18deg) scale(0.78);
-  opacity: 0.55;
+  transform: translateX(-128px) translateZ(-70px) rotateY(28deg) scale(0.72);
+  opacity: 1 !important;
+  filter: brightness(0.65);
   z-index: 5;
 }
 
 .plaque-box.pos-right {
-  transform: translateX(125px) translateZ(-45px) rotateY(-18deg) scale(0.78);
-  opacity: 0.55;
+  transform: translateX(128px) translateZ(-70px) rotateY(-28deg) scale(0.72);
+  opacity: 1 !important;
+  filter: brightness(0.65);
   z-index: 5;
 }
 
 .plaque-box.pos-center {
-  width: clamp(126px, 21vw, 165px) !important;
-  transform: translateX(0px) translateZ(70px) rotateY(0deg) scale(1.1) !important;
+  width: clamp(108px, 17.5vw, 142px) !important;
+  transform: translateX(0px) translateZ(75px) rotateY(0deg) scale(1.15) !important;
   opacity: 1 !important;
+  filter: brightness(1);
   z-index: 20 !important;
   border: 2px solid #ffffff !important;
-  background: linear-gradient(180deg, rgba(46, 34, 16, 0.99) 0%, rgba(14, 18, 28, 0.99) 100%) !important;
+  background: linear-gradient(180deg, #2e2210 0%, #0e121c 100%) !important;
   box-shadow:
     0 0 35px rgba(255, 215, 0, 0.95),
     0 0 50px rgba(255, 243, 168, 0.7),
@@ -3681,7 +3695,8 @@
   font-weight: 800;
   color: #ffffff;
   line-height: 1.35;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.35s ease, text-shadow 0.35s ease;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.45);
 }
 .voice-text::before { content: "「"; color: var(--color-gold-light); }
 .voice-text::after { content: "」"; color: var(--color-gold-light); }
@@ -3987,20 +4002,30 @@
     margin: 2px 0 !important;
   }
 
-  /* 左右カード（全幕共通） */
+  /* 左右カード（全幕共通：不透明固定＆陰影フィルタ＆アーク角強化） */
   .plaque-box {
-    width: clamp(96px, 24vw, 120px) !important;
+    width: clamp(98px, 25vw, 122px) !important;
     padding: 3px !important;
     border-radius: 6px !important;
   }
-  .plaque-box.pos-left { transform: translateX(-98px) translateZ(-35px) scale(0.74) !important; }
-  .plaque-box.pos-right { transform: translateX(98px) translateZ(-35px) scale(0.74) !important; }
+  .plaque-box.pos-left {
+    transform: translateX(-102px) translateZ(-60px) rotateY(26deg) scale(0.72) !important;
+    opacity: 1 !important;
+    filter: brightness(0.65) !important;
+  }
+  .plaque-box.pos-right {
+    transform: translateX(102px) translateZ(-60px) rotateY(-26deg) scale(0.72) !important;
+    opacity: 1 !important;
+    filter: brightness(0.65) !important;
+  }
 
-  /* 主役中央カード（全幕共通ド迫力大写し） */
+  /* 主役中央カード（全幕共通ド迫力大写し：scale統一リフロー完全防止） */
   .plaque-box.pos-center {
-    width: clamp(122px, 32vw, 155px) !important;
-    transform: translateX(0px) translateZ(60px) scale(1.08) !important;
+    width: clamp(98px, 25vw, 122px) !important;
+    transform: translateX(0px) translateZ(65px) rotateY(0deg) scale(1.16) !important;
     padding: 3px 3px 5px 3px !important;
+    opacity: 1 !important;
+    filter: brightness(1) !important;
   }
 
   .plaque-box .plaque-pic,
@@ -4206,13 +4231,14 @@
     min-width: 40px !important;
   }
 
-  /* タブレット・PC共通プラーク（全幕統一） */
+  /* タブレット・PC共通プラーク（全幕統一・scale拡縮一本化） */
   .carousel-view {
     height: clamp(210px, 32vh, 270px) !important;
   }
 
   .plaque-box.pos-center {
-    width: clamp(140px, 22vw, 175px) !important;
+    width: clamp(108px, 17.5vw, 142px) !important;
+    transform: translateX(0px) translateZ(80px) rotateY(0deg) scale(1.18) !important;
     padding: 5px !important;
   }
 
