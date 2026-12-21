@@ -191,7 +191,7 @@
         </div>
       </section>
 
-      <!-- ACT 3: シナリオモード（新マイキャラ2名追加・全11名名刺完全反映・マークアップ完全規格統一版） -->
+      <!-- ACT 3: シナリオモード -->
       <section class="opening-scene-view" id="opening-act-3">
         <div class="tag-ribbon">ACT III : THE THRONE OF LEGENDS</div>
         <h2 class="scene-title">📜 シナリオモード（物語出陣 ＆ 英雄決戦）</h2>
@@ -1163,7 +1163,7 @@
       </div>
     </div>
 
-    <!-- 戦績＆総合ランキングモーダル（2タブ構成） -->
+    <!-- 戦績＆総合ランキングモーダル（2タブ構成・完全バックアップ＆復元搭載版） -->
     <div class="modal-overlay" id="stats-modal">
       <div class="modal-content modal-wide">
         <div class="modal-header">
@@ -1176,6 +1176,11 @@
         </div>
         <div class="modal-body" id="stats-body"></div>
         <div class="modal-footer">
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; width: 100%;">
+            <button class="btn btn-sub" id="btn-export-all-data" style="padding: 5px 10px; font-size: 11px; color: #ffd700; border-color: #ffd700;">💾 全データ保存 (JSON)</button>
+            <button class="btn btn-sub" id="btn-import-all-data" style="padding: 5px 10px; font-size: 11px; color: #fff3a8; border-color: rgba(212,175,55,0.6);">📂 データ復元 (読込)</button>
+            <input type="file" id="file-import-all-data" accept=".json" style="display: none;">
+          </div>
           <button class="btn-modal-danger btn-left" id="modal-stats-clear-btn">👤 通算戦績のみリセット</button>
           <button class="btn-modal-danger btn-left is-hidden" id="modal-unlock-clear-btn" style="margin-left: 4px;">🔓 キャラ解放状況を初期化</button>
           <button class="btn-modal-close" id="modal-stats-close-btn">閉じる</button>
